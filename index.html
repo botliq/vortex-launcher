@@ -999,17 +999,6 @@
       color: #f87171;
       min-height: 16px;
     }
-    .auth-info-box {
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      border-radius: 8px;
-      padding: 9px 11px;
-      font-size: 11.5px;
-      color: var(--accent-hover);
-      line-height: 1.4;
-      display: none;
-    }
-    .auth-info-box.show { display: block; }
     .btn-auth-submit {
       width: 100%;
       height: 38px;
@@ -1915,8 +1904,6 @@
       <p class="auth-subtitle">
         Hemos enviado un código de 6 dígitos a <span class="auth-email-highlight" id="verifyEmailDisplay"></span>. Introdúcelo para activar tu cuenta.
       </p>
-
-      <div class="auth-info-box" id="devCodeBox"></div>
 
       <div class="auth-field">
         <label for="verifyCodeInput">Verification Code</label>
@@ -2995,19 +2982,18 @@
           const errText = await resp.text().catch(() => "");
           throw new Error(errText || `Error HTTP ${resp.status} al enviar el correo.`);
         }
-        return { sent: true, demoCode: null };
+        return { sent: true };
       }
 
       if (window.vortexAPI && typeof window.vortexAPI.sendVerificationEmail === "function") {
-        try {
-          const bridgeRes = await window.vortexAPI.sendVerificationEmail({ to: email, name, code, subject, text });
-          if (bridgeRes && bridgeRes.ok) {
-            return { sent: true, demoCode: null };
-          }
-        } catch {}
+        const bridgeRes = await window.vortexAPI.sendVerificationEmail({ to: email, name, code, subject, text });
+        if (bridgeRes && bridgeRes.ok) {
+          return { sent: true };
+        }
+        throw new Error(bridgeRes?.error || "No se pudo enviar el correo de verificación.");
       }
 
-      return { sent: false, demoCode: code };
+      throw new Error("Servicio de envío de correo no disponible.");
     }
 
     function toggleAuthMode(mode) {
@@ -3027,17 +3013,7 @@
       } else if (mode === "verify") {
         document.getElementById("verifyView").style.display = "flex";
         document.getElementById("verifyEmailDisplay").textContent = pendingVerification?.email || "";
-        const codeInput = document.getElementById("verifyCodeInput");
-        codeInput.value = "";
-        const devBox = document.getElementById("devCodeBox");
-        if (pendingVerification?.demoCode) {
-          devBox.innerHTML = `Modo prueba local (sin SMTP): código <strong>${pendingVerification.demoCode}</strong>`;
-          devBox.classList.add("show");
-          codeInput.value = pendingVerification.demoCode;
-        } else {
-          devBox.textContent = "";
-          devBox.classList.remove("show");
-        }
+        document.getElementById("verifyCodeInput").value = "";
       } else {
         document.getElementById("registerView").style.display = "flex";
       }
@@ -3075,19 +3051,18 @@
       try {
         const passwordHash = await hashPassword(password);
         const code = generateVerificationCode();
-        const emailResult = await sendVerificationEmail({ name, email, code });
+        await sendVerificationEmail({ name, email, code });
 
         pendingVerification = {
           name,
           email,
           passwordHash,
           code,
-          demoCode: emailResult.demoCode,
           expiresAt: Date.now() + VERIFICATION_EMAIL_CONFIG.codeTtlMs
         };
 
         toggleAuthMode("verify");
-        showToast(emailResult.sent ? `Código enviado a ${email}` : `Código de prueba: ${emailResult.demoCode}`);
+        showToast(`Código enviado a ${email}`);
       } catch (err) {
         errEl.textContent = err?.message || "No se pudo enviar el correo de verificación.";
       } finally {
@@ -3106,18 +3081,17 @@
 
       try {
         const code = generateVerificationCode();
-        const emailResult = await sendVerificationEmail({
+        await sendVerificationEmail({
           name: pendingVerification.name,
           email: pendingVerification.email,
           code
         });
 
         pendingVerification.code = code;
-        pendingVerification.demoCode = emailResult.demoCode;
         pendingVerification.expiresAt = Date.now() + VERIFICATION_EMAIL_CONFIG.codeTtlMs;
 
         toggleAuthMode("verify");
-        showToast(emailResult.sent ? "Nuevo código enviado a tu correo" : `Nuevo código: ${emailResult.demoCode}`);
+        showToast("Nuevo código enviado a tu correo");
       } catch (err) {
         errEl.textContent = err?.message || "No se pudo reenviar el código.";
       }
