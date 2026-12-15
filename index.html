@@ -948,16 +948,6 @@
       color: var(--text-main);
       margin-bottom: 2px;
     }
-    .auth-subtitle {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-    .auth-email-highlight {
-      color: var(--accent-hover);
-      font-weight: 600;
-      word-break: break-all;
-    }
     .auth-field {
       display: flex;
       flex-direction: column;
@@ -979,15 +969,8 @@
       outline: none;
       transition: border-color 0.15s;
     }
-    .auth-field input.code-input {
-      text-align: center;
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: 0.28em;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
     .auth-field input:focus { border-color: var(--accent); }
-    .auth-field input::placeholder { color: var(--text-dim); letter-spacing: normal; font-size: 13px; font-weight: 400; }
+    .auth-field input::placeholder { color: var(--text-dim); font-size: 13px; font-weight: 400; }
     .auth-hint {
       font-size: 11px;
       color: var(--text-dim);
@@ -1014,14 +997,6 @@
     }
     .btn-auth-submit:hover:not(:disabled) { background: var(--accent-hover); }
     .btn-auth-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-    .auth-actions-inline {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
     .auth-switch {
       text-align: center;
       font-size: 12px;
@@ -1892,32 +1867,10 @@
 
       <div class="auth-error" id="regError"></div>
 
-      <button type="button" class="btn-auth-submit" id="btnCreateAccount" onclick="handleCreateAccount()">Send Verification &amp; Create Account</button>
+      <button type="button" class="btn-auth-submit" id="btnCreateAccount" onclick="handleCreateAccount()">Create Account</button>
 
       <div class="auth-switch">
         Already have an account? <span class="auth-link" onclick="toggleAuthMode('login')">Login</span>
-      </div>
-    </div>
-
-    <div class="modal auth-modal" id="verifyView" style="display: none;">
-      <div class="auth-title">Verify Your Email</div>
-      <p class="auth-subtitle">
-        Hemos enviado un código de 6 dígitos a <span class="auth-email-highlight" id="verifyEmailDisplay"></span>. Introdúcelo para activar tu cuenta.
-      </p>
-
-      <div class="auth-field">
-        <label for="verifyCodeInput">Verification Code</label>
-        <input type="text" id="verifyCodeInput" class="code-input" maxlength="6" placeholder="000000" inputmode="numeric" autocomplete="one-time-code" />
-        <span class="auth-hint">El código expira en 10 minutos.</span>
-      </div>
-
-      <div class="auth-error" id="verifyError"></div>
-
-      <button type="button" class="btn-auth-submit" id="btnVerifyCode" onclick="handleVerifyCode()">Verify &amp; Continue</button>
-
-      <div class="auth-actions-inline">
-        <span class="auth-link" id="resendCodeLink" onclick="handleResendCode()">Resend code</span>
-        <span class="auth-link" onclick="toggleAuthMode('register')">Change email</span>
       </div>
     </div>
 
@@ -2229,14 +2182,6 @@
   </div>
 
   <script>
-    const VERIFICATION_EMAIL_CONFIG = {
-      endpoint: "",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      codeTtlMs: 10 * 60 * 1000
-    };
-
     const LIBRARY_PLATFORMS = [
       { key: "Steam", label: "Steam" },
       { key: "Epic Games", label: "Epic Games Store" },
@@ -2423,7 +2368,6 @@
       }
     };
 
-    let pendingVerification = null;
     let activeFilter = "ALL";
     let selectedGameId = null;
     let sortAsc = true;
@@ -2962,47 +2906,11 @@
         .join("");
     }
 
-    function generateVerificationCode() {
-      const arr = new Uint32Array(1);
-      crypto.getRandomValues(arr);
-      return String(arr[0] % 1000000).padStart(6, "0");
-    }
-
-    async function sendVerificationEmail({ name, email, code }) {
-      const subject = "Vortex · Verifica tu correo electrónico";
-      const text = `Hola ${name},\n\nTu código de verificación para activar tu cuenta en Vortex es: ${code}\n\nCaduca en 10 minutos. Si no has solicitado este código, ignora este mensaje.`;
-
-      if (VERIFICATION_EMAIL_CONFIG.endpoint) {
-        const resp = await fetch(VERIFICATION_EMAIL_CONFIG.endpoint, {
-          method: "POST",
-          headers: VERIFICATION_EMAIL_CONFIG.headers,
-          body: JSON.stringify({ to: email, name, code, subject, text })
-        });
-        if (!resp.ok) {
-          const errText = await resp.text().catch(() => "");
-          throw new Error(errText || `Error HTTP ${resp.status} al enviar el correo.`);
-        }
-        return { sent: true };
-      }
-
-      if (window.vortexAPI && typeof window.vortexAPI.sendVerificationEmail === "function") {
-        const bridgeRes = await window.vortexAPI.sendVerificationEmail({ to: email, name, code, subject, text });
-        if (bridgeRes && bridgeRes.ok) {
-          return { sent: true };
-        }
-        throw new Error(bridgeRes?.error || "No se pudo enviar el correo de verificación.");
-      }
-
-      throw new Error("Servicio de envío de correo no disponible.");
-    }
-
     function toggleAuthMode(mode) {
       document.getElementById("regError").textContent = "";
-      document.getElementById("verifyError").textContent = "";
       document.getElementById("loginError").textContent = "";
 
       document.getElementById("registerView").style.display = "none";
-      document.getElementById("verifyView").style.display = "none";
       document.getElementById("loginView").style.display = "none";
 
       if (mode === "login") {
@@ -3010,10 +2918,6 @@
         if (settings.account?.email) {
           document.getElementById("loginEmail").value = settings.account.email;
         }
-      } else if (mode === "verify") {
-        document.getElementById("verifyView").style.display = "flex";
-        document.getElementById("verifyEmailDisplay").textContent = pendingVerification?.email || "";
-        document.getElementById("verifyCodeInput").value = "";
       } else {
         document.getElementById("registerView").style.display = "flex";
       }
@@ -3046,91 +2950,31 @@
       }
 
       btn.disabled = true;
-      btn.textContent = "Sending verification email...";
+      btn.textContent = "Creating account...";
 
       try {
         const passwordHash = await hashPassword(password);
-        const code = generateVerificationCode();
-        await sendVerificationEmail({ name, email, code });
-
-        pendingVerification = {
+        settings.account = {
           name,
           email,
           passwordHash,
-          code,
-          expiresAt: Date.now() + VERIFICATION_EMAIL_CONFIG.codeTtlMs
+          verified: true,
+          verifiedAt: new Date().toISOString(),
+          createdAt: new Date().toISOString()
         };
 
-        toggleAuthMode("verify");
-        showToast(`Código enviado a ${email}`);
+        await persistAllSettings();
+        updateAccountStatusLabel();
+        document.getElementById("authModal").classList.remove("open");
+        showToast(`Cuenta creada · Bienvenido, ${settings.account.name}`);
+        await refreshSteamAccountBadge();
+        await rescanSystem();
       } catch (err) {
-        errEl.textContent = err?.message || "No se pudo enviar el correo de verificación.";
+        errEl.textContent = err?.message || "No se pudo crear la cuenta.";
       } finally {
         btn.disabled = false;
-        btn.textContent = "Send Verification & Create Account";
+        btn.textContent = "Create Account";
       }
-    }
-
-    async function handleResendCode() {
-      if (!pendingVerification) {
-        toggleAuthMode("register");
-        return;
-      }
-      const errEl = document.getElementById("verifyError");
-      errEl.textContent = "";
-
-      try {
-        const code = generateVerificationCode();
-        await sendVerificationEmail({
-          name: pendingVerification.name,
-          email: pendingVerification.email,
-          code
-        });
-
-        pendingVerification.code = code;
-        pendingVerification.expiresAt = Date.now() + VERIFICATION_EMAIL_CONFIG.codeTtlMs;
-
-        toggleAuthMode("verify");
-        showToast("Nuevo código enviado a tu correo");
-      } catch (err) {
-        errEl.textContent = err?.message || "No se pudo reenviar el código.";
-      }
-    }
-
-    async function handleVerifyCode() {
-      const codeInput = document.getElementById("verifyCodeInput").value.trim();
-      const errEl = document.getElementById("verifyError");
-      errEl.textContent = "";
-
-      if (!pendingVerification) {
-        errEl.textContent = "No hay ninguna verificación pendiente.";
-        return;
-      }
-      if (Date.now() > pendingVerification.expiresAt) {
-        errEl.textContent = "El código ha caducado. Pulsa 'Resend code' para recibir uno nuevo.";
-        return;
-      }
-      if (!/^\d{6}$/.test(codeInput) || codeInput !== pendingVerification.code) {
-        errEl.textContent = "Código incorrecto. Revisa el correo e inténtalo de nuevo.";
-        return;
-      }
-
-      settings.account = {
-        name: pendingVerification.name,
-        email: pendingVerification.email,
-        passwordHash: pendingVerification.passwordHash,
-        verified: true,
-        verifiedAt: new Date().toISOString(),
-        createdAt: new Date().toISOString()
-      };
-      pendingVerification = null;
-
-      await persistAllSettings();
-      updateAccountStatusLabel();
-      document.getElementById("authModal").classList.remove("open");
-      showToast(`Correo verificado · Bienvenido, ${settings.account.name}`);
-      await refreshSteamAccountBadge();
-      await rescanSystem();
     }
 
     async function handleLoginAccount() {
