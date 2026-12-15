@@ -1,0 +1,3680 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vortex</title>
+  <style>
+    :root,
+    :root[data-theme="obsidian"] {
+      --bg-app: #090a0d;
+      --bg-sidebar: #0d0f14;
+      --bg-topbar: #0b0d12;
+      --bg-panel: #0d0f14;
+      --bg-card: #151821;
+      --bg-hover: #1c202b;
+      --bg-surface: #141518;
+      --bg-elevated: #1c1d21;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent: #f97316;
+      --accent-hover: #fb923c;
+      --accent-soft: rgba(249, 115, 22, 0.15);
+      --accent-border: rgba(249, 115, 22, 0.45);
+      --accent-glow: rgba(249, 115, 22, 0.30);
+      --bg-grad-1: rgba(249, 115, 22, 0.14);
+      --bg-grad-2: rgba(249, 115, 22, 0.10);
+      --bg-grad-3: rgba(249, 115, 22, 0.12);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      --green-badge: #22c55e;
+      --cover-min-size: 175px;
+    }
+
+    :root[data-theme="midnight"] {
+      --bg-app: #070b14;
+      --bg-sidebar: #0b111f;
+      --bg-topbar: #090e1a;
+      --bg-panel: #0b111f;
+      --bg-card: #111b2e;
+      --bg-hover: #182640;
+      --bg-surface: #0f1728;
+      --bg-elevated: #152036;
+      --border-subtle: rgba(148, 163, 184, 0.12);
+      --border-strong: rgba(148, 163, 184, 0.24);
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --accent-border: rgba(56, 189, 248, 0.48);
+      --accent-glow: rgba(56, 189, 248, 0.28);
+      --bg-grad-1: rgba(56, 189, 248, 0.14);
+      --bg-grad-2: rgba(59, 130, 246, 0.10);
+      --bg-grad-3: rgba(14, 165, 233, 0.12);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+    }
+
+    :root[data-theme="carbon"] {
+      --bg-app: #0c0d0f;
+      --bg-sidebar: #111316;
+      --bg-topbar: #0e1013;
+      --bg-panel: #111316;
+      --bg-card: #191c21;
+      --bg-hover: #22262d;
+      --bg-surface: #14161a;
+      --bg-elevated: #1d2026;
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --accent: #a1a1aa;
+      --accent-hover: #d4d4d8;
+      --accent-soft: rgba(161, 161, 170, 0.15);
+      --accent-border: rgba(161, 161, 170, 0.42);
+      --accent-glow: rgba(161, 161, 170, 0.22);
+      --bg-grad-1: rgba(161, 161, 170, 0.10);
+      --bg-grad-2: rgba(113, 113, 122, 0.08);
+      --bg-grad-3: rgba(82, 82, 91, 0.10);
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --text-dim: #71717a;
+    }
+
+    :root[data-theme="solar"] {
+      --bg-app: #0d0a06;
+      --bg-sidebar: #140f09;
+      --bg-topbar: #110d07;
+      --bg-panel: #140f09;
+      --bg-card: #1f180e;
+      --bg-hover: #2b2113;
+      --bg-surface: #17120b;
+      --bg-elevated: #221a0f;
+      --border-subtle: rgba(251, 191, 36, 0.10);
+      --border-strong: rgba(251, 191, 36, 0.22);
+      --accent: #eab308;
+      --accent-hover: #facc15;
+      --accent-soft: rgba(234, 179, 8, 0.16);
+      --accent-border: rgba(234, 179, 8, 0.48);
+      --accent-glow: rgba(234, 179, 8, 0.28);
+      --bg-grad-1: rgba(234, 179, 8, 0.14);
+      --bg-grad-2: rgba(245, 158, 11, 0.10);
+      --bg-grad-3: rgba(202, 138, 4, 0.12);
+      --text-main: #fefce8;
+      --text-muted: #d6cbb2;
+      --text-dim: #9c8e72;
+    }
+
+    :root[data-theme="fortnite"] {
+      --bg-app: #070d1e;
+      --bg-sidebar: #0a142d;
+      --bg-topbar: #081024;
+      --bg-panel: #0a142d;
+      --bg-card: #112047;
+      --bg-hover: #182c61;
+      --bg-surface: #0c1733;
+      --bg-elevated: #13234d;
+      --border-subtle: rgba(34, 211, 238, 0.14);
+      --border-strong: rgba(34, 211, 238, 0.28);
+      --accent: #06b6d4;
+      --accent-hover: #22d3ee;
+      --accent-soft: rgba(6, 182, 212, 0.18);
+      --accent-border: rgba(34, 211, 238, 0.52);
+      --accent-glow: rgba(6, 182, 212, 0.34);
+      --bg-grad-1: rgba(6, 182, 212, 0.16);
+      --bg-grad-2: rgba(168, 85, 247, 0.12);
+      --bg-grad-3: rgba(37, 99, 235, 0.14);
+      --text-main: #f0f9ff;
+      --text-muted: #bae6fd;
+      --text-dim: #7dd3fc;
+    }
+
+    :root[data-theme="lol"] {
+      --bg-app: #060d17;
+      --bg-sidebar: #091424;
+      --bg-topbar: #07101d;
+      --bg-panel: #091424;
+      --bg-card: #0f2038;
+      --bg-hover: #152c4d;
+      --bg-surface: #0b182b;
+      --bg-elevated: #11243f;
+      --border-subtle: rgba(200, 170, 110, 0.16);
+      --border-strong: rgba(200, 170, 110, 0.30);
+      --accent: #c8aa6e;
+      --accent-hover: #f0e6d2;
+      --accent-soft: rgba(200, 170, 110, 0.16);
+      --accent-border: rgba(200, 170, 110, 0.50);
+      --accent-glow: rgba(11, 196, 226, 0.25);
+      --bg-grad-1: rgba(11, 196, 226, 0.12);
+      --bg-grad-2: rgba(200, 170, 110, 0.12);
+      --bg-grad-3: rgba(10, 132, 168, 0.12);
+      --text-main: #f0e6d2;
+      --text-muted: #a09b8c;
+      --text-dim: #785a28;
+    }
+
+    :root[data-theme="valorant"] {
+      --bg-app: #0c0d10;
+      --bg-sidebar: #12141a;
+      --bg-topbar: #0e1015;
+      --bg-panel: #12141a;
+      --bg-card: #1a1e27;
+      --bg-hover: #242936;
+      --bg-surface: #13161d;
+      --bg-elevated: #1c202b;
+      --border-subtle: rgba(255, 70, 85, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.28);
+      --accent: #ff4655;
+      --accent-hover: #ff6b77;
+      --accent-soft: rgba(255, 70, 85, 0.16);
+      --accent-border: rgba(255, 70, 85, 0.50);
+      --accent-glow: rgba(255, 70, 85, 0.30);
+      --bg-grad-1: rgba(255, 70, 85, 0.14);
+      --bg-grad-2: rgba(56, 189, 248, 0.08);
+      --bg-grad-3: rgba(226, 232, 240, 0.06);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+    }
+
+    :root[data-theme="cyberpunk"] {
+      --bg-app: #080712;
+      --bg-sidebar: #0e0b1e;
+      --bg-topbar: #0b0918;
+      --bg-panel: #0e0b1e;
+      --bg-card: #171230;
+      --bg-hover: #221a45;
+      --bg-surface: #100d24;
+      --bg-elevated: #191436;
+      --border-subtle: rgba(0, 240, 255, 0.16);
+      --border-strong: rgba(252, 238, 10, 0.32);
+      --accent: #fcee0a;
+      --accent-hover: #fef08a;
+      --accent-soft: rgba(0, 240, 255, 0.15);
+      --accent-border: rgba(0, 240, 255, 0.50);
+      --accent-glow: rgba(252, 238, 10, 0.30);
+      --bg-grad-1: rgba(0, 240, 255, 0.14);
+      --bg-grad-2: rgba(236, 72, 153, 0.12);
+      --bg-grad-3: rgba(252, 238, 10, 0.11);
+      --text-main: #fdf4ff;
+      --text-muted: #cbd5e1;
+      --text-dim: #67e8f9;
+    }
+
+    :root[data-theme="dragonball"] {
+      --bg-app: #07101f;
+      --bg-sidebar: #0b182e;
+      --bg-topbar: #091426;
+      --bg-panel: #0b182e;
+      --bg-card: #122444;
+      --bg-hover: #19325e;
+      --bg-surface: #0d1b34;
+      --bg-elevated: #15284b;
+      --border-subtle: rgba(250, 204, 21, 0.16);
+      --border-strong: rgba(251, 146, 60, 0.34);
+      --accent: #fb923c;
+      --accent-hover: #fdba74;
+      --accent-soft: rgba(251, 146, 60, 0.18);
+      --accent-border: rgba(250, 204, 21, 0.50);
+      --accent-glow: rgba(250, 204, 21, 0.28);
+      --bg-grad-1: rgba(251, 146, 60, 0.16);
+      --bg-grad-2: rgba(250, 204, 21, 0.11);
+      --bg-grad-3: rgba(37, 99, 235, 0.16);
+      --text-main: #fffbeb;
+      --text-muted: #fde68a;
+      --text-dim: #93c5fd;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg-app);
+      background-image:
+        radial-gradient(ellipse at 72% 48%, var(--bg-grad-1) 0%, transparent 68%),
+        radial-gradient(ellipse at 15% 92%, var(--bg-grad-2) 0%, transparent 45%),
+        radial-gradient(ellipse at 92% 90%, var(--bg-grad-3) 0%, transparent 45%),
+        linear-gradient(180deg, var(--bg-topbar) 0%, var(--bg-app) 100%);
+      color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.25); }
+
+    .topbar {
+      height: 54px;
+      background: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px 0 14px;
+      gap: 14px;
+      -webkit-app-region: drag;
+    }
+    .topbar * { -webkit-app-region: no-drag; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 196px;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      height: 28px;
+      min-width: 28px;
+      width: auto;
+      background: var(--accent);
+      color: #090a0d;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 0 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+    .brand-icon.has-logo {
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+    }
+    .brand-icon img.vortex-logo-img {
+      height: 28px;
+      width: auto;
+      max-width: 42px;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+    }
+
+    .search-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+      max-width: 660px;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 390px;
+      height: 30px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 8px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-box:focus-within {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .search-icon {
+      width: 13px;
+      height: 13px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-main);
+      font-size: 12px;
+      width: 100%;
+    }
+    .search-box input::placeholder { color: var(--text-dim); }
+
+    .select-filter {
+      height: 30px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      color: var(--text-main);
+      padding: 0 12px;
+      font-size: 11.5px;
+      cursor: pointer;
+      outline: none;
+      flex-shrink: 0;
+    }
+    .select-filter:hover { border-color: var(--border-strong); }
+    .select-filter option { background: var(--bg-card); color: var(--text-main); }
+
+    .btn-sort-top {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 11.5px;
+      flex-shrink: 0;
+      transition: 0.15s;
+    }
+    .btn-sort-top:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-pill-top {
+      height: 30px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+    .btn-pill-top:hover {
+      background: var(--bg-hover);
+      border-color: var(--accent-border);
+    }
+    .top-steam-logo-wrap {
+      width: 16px;
+      height: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+    .top-steam-logo-wrap img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      display: block;
+    }
+    .top-steam-logo-wrap svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+      color: var(--text-main);
+    }
+
+    .window-controls {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: 4px;
+    }
+    .win-btn {
+      width: 28px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 4px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: 0.15s;
+      background: transparent;
+      border: none;
+    }
+    .win-btn:hover { background: var(--bg-hover); color: var(--text-main); }
+    .win-btn.close:hover { background: #ef4444; color: #fff; }
+
+    .workspace { flex: 1; display: flex; overflow: hidden; }
+
+    .sidebar {
+      width: 210px;
+      background:
+        radial-gradient(ellipse at 50% 92%, var(--bg-grad-2) 0%, transparent 65%),
+        var(--bg-sidebar);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 10px;
+      transition: width 0.2s ease;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    .sidebar.collapsed { width: 64px; }
+    .sidebar.collapsed .nav-label,
+    .sidebar.collapsed .section-title,
+    .sidebar.collapsed .badge-count { display: none; }
+
+    .nav-group { margin-bottom: 14px; }
+    .section-title {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      padding: 0 10px 7px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: 0.15s;
+      margin-bottom: 3px;
+      border: 1px solid transparent;
+    }
+    .nav-item.platform-disabled { display: none; }
+    .nav-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+    }
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border-color: var(--accent-border);
+      font-weight: 600;
+    }
+    .nav-item.active .nav-icon { color: var(--accent); }
+    .nav-left { display: flex; align-items: center; gap: 9px; }
+    .nav-icon {
+      width: 17px;
+      height: 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .nav-icon svg { width: 14px; height: 14px; display: block; }
+    .nav-icon img.brand-logo {
+      width: 17px;
+      height: 17px;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: screen;
+    }
+    .badge-count {
+      font-size: 11px;
+      color: var(--text-dim);
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .nav-item.active .badge-count {
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+    }
+    .sidebar-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 10px;
+    }
+
+    .grid-container {
+      flex: 1;
+      padding: 16px 18px;
+      overflow-y: auto;
+      background: transparent;
+    }
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(var(--cover-min-size), 1fr));
+      gap: 16px 14px;
+    }
+    .game-card { display: flex; flex-direction: column; cursor: pointer; }
+    .cover-wrapper {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .game-card:hover .cover-wrapper {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+    .game-card.selected .cover-wrapper {
+      border-color: var(--accent);
+      box-shadow: 0 0 18px var(--accent-glow), 0 10px 24px rgba(0, 0, 0, 0.75);
+    }
+
+    .cover-art {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 12px 12px 34px 12px;
+      position: relative;
+    }
+    .cover-art img.cover-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      z-index: 0;
+    }
+    .cover-art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.12) 55%, rgba(0,0,0,0.22) 100%);
+    }
+    .cover-art.has-image::after {
+      background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 40%);
+    }
+    .cover-logo-text {
+      position: relative;
+      z-index: 2;
+      font-weight: 900;
+      font-size: 14px;
+      line-height: 1.2;
+      text-transform: uppercase;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.95);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .cover-art.has-image .cover-logo-text { display: none; }
+
+    .badge-top-right {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 3;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 900;
+      color: #052e16;
+      background: var(--green-badge);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+    }
+
+    .badge-bottom-left {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      z-index: 3;
+      background: rgba(10, 12, 17, 0.88);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+    body.hide-source-badges .badge-bottom-left { display: none; }
+
+    .badge-anim {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 3;
+      background: var(--accent);
+      color: #090a0d;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .game-title {
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 0 4px;
+    }
+    .game-card.selected .game-title,
+    .game-card:hover .game-title { color: var(--text-main); }
+
+    .details-panel {
+      width: 312px;
+      background:
+        radial-gradient(ellipse at 90% 95%, var(--bg-grad-1) 0%, transparent 55%),
+        var(--bg-panel);
+      border-left: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    .hero-banner {
+      position: relative;
+      height: 185px;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 14px 16px 6px;
+      overflow: hidden;
+    }
+    .hero-banner img.hero-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      z-index: 0;
+    }
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(to top, var(--bg-panel) 0%, rgba(11, 13, 18, 0.35) 55%, rgba(11, 13, 18, 0.08) 100%);
+    }
+    .hero-title {
+      position: relative;
+      z-index: 2;
+      font-size: 17.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: left;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+    }
+
+    .panel-body {
+      padding: 6px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-play {
+      flex: 1;
+      height: 34px;
+      background: var(--accent);
+      color: #090a0d;
+      border: none;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+    .btn-play:hover {
+      background: var(--accent-hover);
+    }
+    .btn-side-tool {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.15s;
+      flex-shrink: 0;
+    }
+    .btn-side-tool:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .meta-item label {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    .meta-item span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      word-break: break-all;
+    }
+
+    .uri-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      box-shadow: inset 0 0 12px var(--accent-soft);
+      border-radius: 7px;
+      padding: 6px 8px;
+    }
+    .uri-text {
+      font-size: 10.5px;
+      color: var(--accent-hover);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .btn-copy-uri {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-hover);
+      border-radius: 4px;
+      padding: 2px 5px;
+      font-size: 11px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: 0.15s;
+    }
+    .btn-copy-uri:hover {
+      background: var(--accent);
+      color: #090a0d;
+    }
+
+    .panel-section h4 {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .panel-section p {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .statusbar {
+      height: 26px;
+      background: var(--bg-app);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-size: 10.5px;
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+    .statusbar-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .btn-logout-mini {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-logout-mini:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-hover);
+    }
+    .status-center {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pro-pill {
+      background: var(--accent);
+      color: #090a0d;
+      font-weight: 900;
+      font-size: 8.5px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      letter-spacing: 0.05em;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(5px);
+      display: none;
+      place-items: center;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-backdrop.auth-backdrop {
+      top: 54px;
+      background: rgba(8, 9, 12, 0.94);
+      backdrop-filter: blur(8px);
+      z-index: 950;
+    }
+    .modal {
+      width: 440px;
+      max-width: 92vw;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal.auth-modal {
+      width: 430px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 24px 24px 20px;
+      gap: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+    .auth-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+    .auth-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .auth-email-highlight {
+      color: var(--accent-hover);
+      font-weight: 600;
+      word-break: break-all;
+    }
+    .auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .auth-field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .auth-field input {
+      height: 38px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      padding: 0 12px;
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .auth-field input.code-input {
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .auth-field input:focus { border-color: var(--accent); }
+    .auth-field input::placeholder { color: var(--text-dim); letter-spacing: normal; font-size: 13px; font-weight: 400; }
+    .auth-hint {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 1px;
+      line-height: 1.35;
+    }
+    .auth-error {
+      font-size: 12px;
+      color: #f87171;
+      min-height: 16px;
+    }
+    .auth-info-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 11.5px;
+      color: var(--accent-hover);
+      line-height: 1.4;
+      display: none;
+    }
+    .auth-info-box.show { display: block; }
+    .btn-auth-submit {
+      width: 100%;
+      height: 38px;
+      background: var(--accent);
+      color: #090a0d;
+      border: none;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-top: 4px;
+    }
+    .btn-auth-submit:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-auth-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .auth-actions-inline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .auth-switch {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .auth-link {
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .auth-link:hover { text-decoration: underline; }
+
+    .modal.picker-modal {
+      width: 720px;
+      max-height: 84vh;
+      overflow-y: auto;
+    }
+    .modal h3 { font-size: 16px; color: var(--text-main); }
+    .modal p { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .form-group input, .form-group select {
+      height: 36px;
+      background: var(--bg-app);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 0 10px;
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+    .btn-secondary {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: var(--bg-hover); color: var(--text-main); }
+
+    .modal.settings-shell-modal {
+      width: 920px;
+      max-width: 95vw;
+      height: 620px;
+      max-height: 88vh;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 0;
+      gap: 0;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+    }
+    .settings-topbar {
+      height: 54px;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .settings-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .settings-gear-accent {
+      color: var(--accent);
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .btn-close-x {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .btn-close-x:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+    }
+    .settings-body {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+    }
+    .settings-sidebar {
+      width: 215px;
+      border-right: 1px solid var(--border-subtle);
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .settings-nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.14s;
+    }
+    .settings-nav-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+    }
+    .settings-nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      font-weight: 600;
+    }
+    .settings-sep {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 8px 10px;
+    }
+    .settings-pane {
+      flex: 1;
+      padding: 22px 26px;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .settings-pane.active { display: flex; }
+
+    .st-heading {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .st-sub {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: -8px;
+      margin-bottom: 2px;
+    }
+    .st-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .st-card-col {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .st-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .st-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .st-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 10px;
+    }
+    .theme-card {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .theme-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+    .theme-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 14px var(--accent-glow);
+      background: var(--accent-soft);
+    }
+    .theme-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .theme-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .theme-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+    }
+    .theme-swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .theme-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .theme-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 21px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #3f3f46;
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 15px;
+      width: 15px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+    input:checked + .slider { background-color: var(--accent); }
+    input:checked + .slider:before { transform: translateX(17px); }
+
+    .st-range {
+      width: 150px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .st-pill {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .st-pill.installed {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+    }
+    .st-pill.notfound {
+      background: rgba(113, 113, 122, 0.22);
+      color: #a1a1aa;
+    }
+    .st-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .st-btn:hover:not(:disabled) { background: var(--bg-hover); }
+    .st-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .st-btn-accent {
+      background: var(--accent);
+      color: #090a0d;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .st-btn-accent:hover:not(:disabled) { background: var(--accent-hover); }
+    .st-btn-danger {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+    .st-field-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+    .st-field-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+    .st-field-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .st-about-hero {
+      text-align: center;
+      padding: 6px 0 8px;
+    }
+    .st-about-logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #090a0d;
+      font-size: 26px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+    .st-about-logo.has-logo {
+      background: transparent;
+      box-shadow: none;
+    }
+    .st-about-logo img.about-vortex-img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      display: block;
+    }
+    .st-about-brand {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .st-social-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+    .st-collapse-body {
+      display: none;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .st-collapse-body.open { display: block; }
+
+    .steam-acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .steam-acc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+    .steam-acc-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .steam-acc-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .steam-acc-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .btn-switch-acc {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: none;
+      background: var(--accent);
+      color: #090a0d;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-switch-acc:hover { background: var(--accent-hover); }
+    .btn-switch-acc.active-acc {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      cursor: default;
+    }
+
+    .picker-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .picker-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .picker-tab {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .picker-tab.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+      gap: 10px;
+    }
+    .picker-grid.heroes-grid {
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    }
+    .picker-option {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .picker-option:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .picker-option img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .picker-option.cover-opt { aspect-ratio: 2 / 3; }
+    .picker-option.hero-opt { aspect-ratio: 16 / 9; }
+    .picker-tag {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(13, 14, 17, 0.88);
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .picker-tag.anim {
+      background: var(--accent);
+      color: #0d0e11;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 38px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent);
+      color: var(--text-main);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 1200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon has-logo" id="vortexBrandBox">
+        <img class="vortex-logo-img" src="assets/icons/vortex.png" alt="Logo"
+          data-fallbacks='["assets/icons/vortex.webp","assets/icons/vortex.jpg","assets/icons/vortex.jpeg","assets/icons/vortex.svg","assets/vortex.png","assets/vortex.webp","assets/vortex.jpg"]'
+          onerror="handleVortexLogoError(this)" />
+      </div>
+      <span class="brand-name">Vortex</span>
+    </div>
+
+    <div class="search-controls">
+      <div class="search-box">
+        <span class="search-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="20" y1="20" x2="16.5" y2="16.5"></line>
+          </svg>
+        </span>
+        <input type="text" id="searchInput" placeholder="Search games..." oninput="renderGrid()" />
+      </div>
+      <select class="select-filter" id="platformSelect" onchange="syncSidebarFromSelect()">
+        <option value="ALL">All Platforms</option>
+        <option value="Steam">Steam</option>
+        <option value="Riot">Riot Games</option>
+        <option value="Epic Games">Epic Games</option>
+        <option value="Ubisoft">Ubisoft</option>
+        <option value="Battle.net">Battle.net</option>
+        <option value="EA">EA App</option>
+        <option value="Custom">Local / Custom</option>
+      </select>
+      <button type="button" class="btn-sort-top" title="Ordenar A-Z / Z-A" onclick="toggleSort()">↑↓</button>
+    </div>
+
+    <div class="topbar-right">
+      <div class="topbar-actions">
+        <button type="button" class="btn-pill-top" id="steamAccountBtn" title="Cambiar cuenta de Steam" onclick="openSteamAccountsModal()">
+          <span class="top-steam-logo-wrap" id="topSteamLogo">
+            <img src="assets/icons/steam.png" alt="Steam"
+              data-fallbacks='["assets/icons/steam.jpg","assets/steam.png","assets/steam.jpg"]'
+              onerror="handleTopSteamLogoError(this)" />
+          </span>
+          <span id="steamActiveLabel">Steam Account</span>
+        </button>
+        <button type="button" class="btn-pill-top" onclick="rescanSystem()">
+          <span style="font-size: 12.5px; line-height: 1;">↻</span>
+          <span>Scan &amp; Refresh</span>
+        </button>
+      </div>
+
+      <div class="window-controls">
+        <button type="button" class="win-btn" title="Minimizar" onclick="winCtrl('minimize')">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3">
+            <line x1="1" y1="5" x2="9" y2="5"></line>
+          </svg>
+        </button>
+        <button type="button" class="win-btn" title="Maximizar / Restaurar" onclick="winCtrl('maximize')">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3">
+            <rect x="1.5" y="1.5" width="7" height="7" rx="1"></rect>
+          </svg>
+        </button>
+        <button type="button" class="win-btn close" title="Cerrar" onclick="winCtrl('close')">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3">
+            <line x1="1.8" y1="1.8" x2="8.2" y2="8.2"></line>
+            <line x1="8.2" y1="1.8" x2="1.8" y2="8.2"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="nav-group">
+          <div class="nav-item active" data-filter="ALL" onclick="setFilter('ALL', this)">
+            <div class="nav-left">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                </svg>
+              </span>
+              <span class="nav-label">Installed Library</span>
+            </div>
+            <span class="badge-count" id="count-all">0</span>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <div class="section-title">Launchers</div>
+
+          <div class="nav-item" data-filter="Steam" data-platform="Steam" onclick="setFilter('Steam', this)">
+            <div class="nav-left">
+              <span class="nav-icon">
+                <img class="brand-logo" src="assets/icons/steam.png" alt="Steam"
+                  data-fallbacks='["assets/icons/steam.jpg","assets/steam.png","assets/steam.jpg"]'
+                  onerror="handleBrandLogoError(this, 'steam')" />
+              </span>
+              <span class="nav-label">Steam</span>
+            </div>
+            <span class="badge-count" id="count-Steam">0</span>
+          </div>
+
+          <div class="nav-item" data-filter="Riot" data-platform="Riot" onclick="setFilter('Riot', this)">
+            <div class="nav-left">
+              <span class="nav-icon">
+                <img class="brand-logo" src="assets/icons/riot.png" alt="Riot Games"
+                  data-fallbacks='["assets/icons/riot.jpg","assets/riot.png","assets/riot.jpg"]'
+                  onerror="handleBrandLogoError(this, 'riot')" />
+              </span>
+              <span class="nav-label">Riot Games</span>
+            </div>
+            <span class="badge-count" id="count-Riot">0</span>
+          </div>
+
+          <div class="nav-item" data-filter="Epic Games" data-platform="Epic Games" onclick="setFilter('Epic Games', this)">
+            <div class="nav-left">
+              <span class="nav-icon">
+                <img class="brand-logo" src="assets/icons/epic.png" alt="Epic Games"
+                  data-fallbacks='["assets/icons/epic.jpg","assets/epic.png","assets/epic.jpg"]'
+                  onerror="handleBrandLogoError(this, 'epic')" />
+              </span>
+              <span class="nav-label">Epic Games</span>
+            </div>
+            <span class="badge-count" id="count-Epic Games">0</span>
+          </div>
+
+          <div class="nav-item" data-filter="Ubisoft" data-platform="Ubisoft" onclick="setFilter('Ubisoft', this)">
+            <div class="nav-left">
+              <span class="nav-icon">
+                <img class="brand-logo" src="assets/icons/ubisoft.png" alt="Ubisoft"
+                  data-fallbacks='["assets/icons/ubisoft-connect.png","assets/icons/ubisoft_connect.png","assets/icons/uplay.png","assets/icons/ubisoft.jpg","assets/icons/ubisoft.webp","assets/ubisoft.png","assets/ubisoft.jpg"]'
+                  onerror="handleBrandLogoError(this, 'ubisoft')" />
+              </span>
+              <span class="nav-label">Ubisoft</span>
+            </div>
+            <span class="badge-count" id="count-Ubisoft">0</span>
+          </div>
+
+          <div class="nav-item" data-filter="Battle.net" data-platform="Battle.net" onclick="setFilter('Battle.net', this)">
+            <div class="nav-left">
+              <span class="nav-icon">
+                <img class="brand-logo" src="assets/icons/battle.png" alt="Battle.net"
+                  data-fallbacks='["assets/icons/battlenet.png","assets/icons/battle-net.png","assets/icons/battle_net.png","assets/icons/bnet.png","assets/icons/battle.jpg","assets/icons/battlenet.jpg","assets/icons/bnet.jpg","assets/icons/battle.webp","assets/battle.png","assets/battlenet.png"]'
+                  onerror="handleBrandLogoError(this, 'battle')" />
+              </span>
+              <span class="nav-label">Battle.net</span>
+            </div>
+            <span class="badge-count" id="count-Battle.net">0</span>
+          </div>
+
+          <div class="nav-item" data-filter="EA" data-platform="EA" onclick="setFilter('EA', this)">
+            <div class="nav-left">
+              <span class="nav-icon">
+                <img class="brand-logo" src="assets/icons/ea.png" alt="EA App"
+                  data-fallbacks='["assets/icons/ea-app.png","assets/icons/ea_app.png","assets/icons/ea app.png","assets/icons/ea.jpg","assets/icons/ea-app.jpg","assets/icons/ea_app.jpg","assets/icons/ea app.jpg","assets/icons/ea.webp","assets/ea.png","assets/ea.jpg"]'
+                  onerror="handleBrandLogoError(this, 'ea')" />
+              </span>
+              <span class="nav-label">EA App</span>
+            </div>
+            <span class="badge-count" id="count-EA">0</span>
+          </div>
+
+          <div class="nav-item" data-filter="Custom" data-platform="Custom" onclick="setFilter('Custom', this)">
+            <div class="nav-left">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="13" rx="2"></rect>
+                  <path d="M8 21h8"></path>
+                  <path d="M12 17v4"></path>
+                </svg>
+              </span>
+              <span class="nav-label">Local / Custom</span>
+            </div>
+            <span class="badge-count" id="count-Custom">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="nav-item" onclick="openModal('addModal')">
+          <div class="nav-left">
+            <span class="nav-icon">+</span>
+            <span class="nav-label">Add Game / URI</span>
+          </div>
+        </div>
+        <div class="nav-item" onclick="openSettingsModal('general')">
+          <div class="nav-left">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </span>
+            <span class="nav-label">Settings</span>
+          </div>
+        </div>
+        <div class="nav-item" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">
+          <div class="nav-left">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </span>
+            <span class="nav-label">Collapse</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="grid-container">
+      <div class="games-grid" id="gamesGrid"></div>
+    </main>
+
+    <aside class="details-panel">
+      <div class="hero-banner" id="heroBanner">
+        <h2 class="hero-title" id="detailTitle">Escaneando...</h2>
+      </div>
+
+      <div class="panel-body">
+        <div class="action-row">
+          <button type="button" class="btn-play" onclick="launchCurrentGame()">▶ PLAY</button>
+          <button type="button" class="btn-side-tool" title="Abrir carpeta local" onclick="openCurrentFolder()">📁</button>
+          <button type="button" class="btn-side-tool" id="btnPickArt" title="Elegir carátula o animación" onclick="openArtworkPicker()">⚙</button>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-item"><label>Source</label><span id="detailSource">—</span></div>
+          <div class="meta-item"><label>Developer</label><span id="detailDev">—</span></div>
+          <div class="meta-item"><label>Publisher</label><span id="detailPub">—</span></div>
+          <div class="meta-item"><label>Genre</label><span id="detailGenre">—</span></div>
+          <div class="meta-item" style="grid-column: span 2;">
+            <label>SELECT LAUNCH COMMAND / URL</label>
+            <div class="uri-box">
+              <span class="uri-text" id="detailUri">—</span>
+              <button type="button" class="btn-copy-uri" title="Copiar comando" onclick="copyLaunchUri()">⧉</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h4>Description</h4>
+          <p id="detailDesc">—</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="statusbar">
+    <div class="statusbar-left">
+      <span>Acquire Vortex</span>
+      <span class="pro-pill">BOTLIQ</span>
+      <span style="opacity: 0.45;">·</span>
+      <span>Account: <strong id="statusAccountName" style="color: var(--text-muted);">Guest</strong></span>
+      <button type="button" class="btn-logout-mini" id="btnLogout" style="display: none;" onclick="handleLogout()">Logout</button>
+    </div>
+    <div class="status-center">
+      <span style="color: var(--accent);">📁</span>
+      <span id="statusSummary">Escaneando discos...</span>
+    </div>
+    <div>Vortex · Fast. Play. Gaming.</div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-backdrop" id="steamAccountsModal" onclick="if(event.target===this)closeModal('steamAccountsModal')">
+    <div class="modal">
+      <div>
+        <h3>Cuentas de Steam</h3>
+        <p id="steamModalSubtitle">Selecciona una cuenta guardada en este equipo para reiniciar Steam con ella.</p>
+      </div>
+
+      <div class="steam-acc-list" id="steamAccountsList"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeModal('steamAccountsModal')">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop auth-backdrop" id="authModal">
+    <div class="modal auth-modal" id="registerView">
+      <div class="auth-title">Create Account</div>
+
+      <div class="auth-field">
+        <label for="regName">Name</label>
+        <input type="text" id="regName" placeholder="Your display name" autocomplete="name" />
+      </div>
+
+      <div class="auth-field">
+        <label for="regEmail">Email</label>
+        <input type="email" id="regEmail" placeholder="your@email.com" autocomplete="email" />
+      </div>
+
+      <div class="auth-field">
+        <label for="regPassword">Password</label>
+        <input type="password" id="regPassword" placeholder="••••••••" autocomplete="new-password" />
+        <span class="auth-hint">Minimum 8 characters</span>
+      </div>
+
+      <div class="auth-field">
+        <label for="regConfirm">Confirm Password</label>
+        <input type="password" id="regConfirm" placeholder="••••••••" autocomplete="new-password" />
+      </div>
+
+      <div class="auth-error" id="regError"></div>
+
+      <button type="button" class="btn-auth-submit" id="btnCreateAccount" onclick="handleCreateAccount()">Send Verification &amp; Create Account</button>
+
+      <div class="auth-switch">
+        Already have an account? <span class="auth-link" onclick="toggleAuthMode('login')">Login</span>
+      </div>
+    </div>
+
+    <div class="modal auth-modal" id="verifyView" style="display: none;">
+      <div class="auth-title">Verify Your Email</div>
+      <p class="auth-subtitle">
+        Hemos enviado un código de 6 dígitos a <span class="auth-email-highlight" id="verifyEmailDisplay"></span>. Introdúcelo para activar tu cuenta.
+      </p>
+
+      <div class="auth-info-box" id="devCodeBox"></div>
+
+      <div class="auth-field">
+        <label for="verifyCodeInput">Verification Code</label>
+        <input type="text" id="verifyCodeInput" class="code-input" maxlength="6" placeholder="000000" inputmode="numeric" autocomplete="one-time-code" />
+        <span class="auth-hint">El código expira en 10 minutos.</span>
+      </div>
+
+      <div class="auth-error" id="verifyError"></div>
+
+      <button type="button" class="btn-auth-submit" id="btnVerifyCode" onclick="handleVerifyCode()">Verify &amp; Continue</button>
+
+      <div class="auth-actions-inline">
+        <span class="auth-link" id="resendCodeLink" onclick="handleResendCode()">Resend code</span>
+        <span class="auth-link" onclick="toggleAuthMode('register')">Change email</span>
+      </div>
+    </div>
+
+    <div class="modal auth-modal" id="loginView" style="display: none;">
+      <div class="auth-title">Login</div>
+
+      <div class="auth-field">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" placeholder="your@email.com" autocomplete="email" />
+      </div>
+
+      <div class="auth-field">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+
+      <div class="auth-error" id="loginError"></div>
+
+      <button type="button" class="btn-auth-submit" onclick="handleLoginAccount()">Login</button>
+
+      <div class="auth-switch">
+        Don't have an account? <span class="auth-link" onclick="toggleAuthMode('register')">Create Account</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="artworkModal" onclick="if(event.target===this)closeModal('artworkModal')">
+    <div class="modal picker-modal">
+      <div>
+        <h3 id="pickerTitle">Elegir carátula</h3>
+        <p id="pickerSubtitle">Haz clic sobre una imagen estática o animada para guardarla en caché local.</p>
+      </div>
+
+      <div class="picker-toolbar">
+        <div class="picker-tabs">
+          <button type="button" class="picker-tab active" id="tabCovers" onclick="switchPickerTab('cover')">Portadas (600x900)</button>
+          <button type="button" class="picker-tab" id="tabHeroes" onclick="switchPickerTab('hero')">Banner superior</button>
+        </div>
+        <div class="picker-tabs">
+          <button type="button" class="picker-tab active" id="modeAll" onclick="setAnimMode('all')">Todas</button>
+          <button type="button" class="picker-tab" id="modeAnim" onclick="setAnimMode('animated')">Solo animadas</button>
+          <button type="button" class="picker-tab" id="modeStatic" onclick="setAnimMode('static')">Solo estáticas</button>
+        </div>
+      </div>
+
+      <div class="picker-grid" id="pickerGrid"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeModal('artworkModal')">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="addModal" onclick="if(event.target===this)closeModal('addModal')">
+    <div class="modal">
+      <h3>Añadir juego o conexión directa</h3>
+      <div class="form-group">
+        <label>Nombre</label>
+        <input type="text" id="newTitle" placeholder="Ej. FiveM — Malas Lenguas RP" />
+      </div>
+      <div class="form-group">
+        <label>Plataforma</label>
+        <select id="newPlatform">
+          <option value="Epic Games">Epic Games</option>
+          <option value="EA">EA App</option>
+          <option value="Steam">Steam</option>
+          <option value="Riot">Riot Games</option>
+          <option value="Ubisoft">Ubisoft</option>
+          <option value="Battle.net">Battle.net</option>
+          <option value="Custom">Local / Custom</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Ruta .exe o Protocolo URI</label>
+        <input type="text" id="newUri" placeholder="Ej. fivem://connect/... o E:\Games\game.exe" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeModal('addModal')">Cancelar</button>
+        <button type="button" class="btn-play" style="flex: 0 1 120px; height: 34px; font-size: 13px;" onclick="addCustomGame()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" onclick="if(event.target===this)closeModal('settingsModal')">
+    <div class="modal settings-shell-modal">
+      <div class="settings-topbar">
+        <div class="settings-topbar-left">
+          <span class="settings-gear-accent">⚙</span>
+          <span>Settings</span>
+        </div>
+        <button type="button" class="btn-close-x" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+
+      <div class="settings-body">
+        <nav class="settings-sidebar">
+          <button type="button" class="settings-nav-btn active" data-st-tab="general" onclick="switchSettingsTab('general')">General</button>
+          <button type="button" class="settings-nav-btn" data-st-tab="themes" onclick="switchSettingsTab('themes')">Themes</button>
+          <div class="settings-sep"></div>
+          <button type="button" class="settings-nav-btn" data-st-tab="library" onclick="switchSettingsTab('library')">Game Library</button>
+          <button type="button" class="settings-nav-btn" data-st-tab="metadata" onclick="switchSettingsTab('metadata')">Game Metadata</button>
+          <div class="settings-sep"></div>
+          <button type="button" class="settings-nav-btn" data-st-tab="account" onclick="switchSettingsTab('account')">My Account</button>
+          <button type="button" class="settings-nav-btn" data-st-tab="about" onclick="switchSettingsTab('about')">About</button>
+        </nav>
+
+        <section class="settings-pane active" id="st-pane-general">
+          <div class="st-heading">STARTUP SETTINGS</div>
+          <div class="st-sub">Configure automatic tasks that run when the app starts.</div>
+
+          <div class="st-card">
+            <div>
+              <div class="st-title">Automatic startup library scan</div>
+              <div class="st-desc">Scans installed launchers and base store folders on startup.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="optAutoScan" onchange="updateGeneralSettings()" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="st-card">
+            <div>
+              <div class="st-title">Automatic startup metadata scan</div>
+              <div class="st-desc">Runs artwork refresh automatically after the startup library scan.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="optAutoMeta" onchange="updateGeneralSettings()" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="st-heading" style="margin-top: 8px;">GRID LAYOUT</div>
+          <div class="st-sub">Customize display options for your game library.</div>
+
+          <div class="st-card">
+            <div>
+              <div class="st-title">Show source badges for Launchers &amp; Storefronts</div>
+              <div class="st-desc">Show launcher and storefront indicators on game covers.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="optShowBadges" onchange="updateGeneralSettings()" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="st-card">
+            <div>
+              <div class="st-title">Cover Size</div>
+              <div class="st-desc">Adjust the size of game covers in the grid (<span id="coverSizeLabel">175px</span>)</div>
+            </div>
+            <input type="range" class="st-range" id="optCoverSize" min="130" max="260" step="5" value="175" oninput="updateGeneralSettings()" />
+          </div>
+        </section>
+
+        <section class="settings-pane" id="st-pane-themes">
+          <div class="st-heading">STANDARD THEMES</div>
+          <div class="st-sub">Clean visual presets for Vortex.</div>
+          <div class="theme-grid" id="standardThemesGrid"></div>
+
+          <div class="st-heading" style="margin-top: 8px;">GAME THEMES</div>
+          <div class="st-sub">Color palettes inspired by popular games.</div>
+          <div class="theme-grid" id="gameThemesGrid"></div>
+        </section>
+
+        <section class="settings-pane" id="st-pane-library">
+          <div class="st-card" style="background: transparent; border: none; padding: 0;">
+            <div>
+              <div class="st-heading">STOREFRONT &amp; LAUNCHER ACCOUNTS</div>
+              <div class="st-sub" style="margin-bottom: 0;">Enable or disable platforms in the sidebar and check detected launcher folders.</div>
+            </div>
+            <button type="button" class="st-btn" onclick="refreshLaunchersStatus()">Re-check</button>
+          </div>
+          <div id="libraryLaunchersList"></div>
+        </section>
+
+        <section class="settings-pane" id="st-pane-metadata">
+          <div class="st-card">
+            <div>
+              <div class="st-title">Refresh game metadata</div>
+              <div class="st-desc">Update game covers and artwork in your library.</div>
+            </div>
+            <button type="button" class="st-btn" onclick="refreshMetadataNow()">↻ Refresh</button>
+          </div>
+
+          <div class="st-card-col">
+            <div class="form-group" style="margin: 0;">
+              <label>SteamGridDB API Key</label>
+              <input type="password" id="sgdbInput" placeholder="Pega tu clave de SteamGridDB aquí..." />
+            </div>
+            <div style="display:flex; justify-content:flex-end;">
+              <button type="button" class="st-btn" onclick="saveMetadataApiKey()">Guardar API Key</button>
+            </div>
+          </div>
+
+          <div class="st-heading">AUTOMATIC UPDATES</div>
+          <div class="st-sub">Choose what happens after Vortex scans your library.</div>
+
+          <div class="st-card">
+            <div>
+              <div class="st-title">Auto-backfill existing library</div>
+              <div class="st-desc">When a library scan runs, refresh artwork for the full library instead of only newly detected games.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="optAutoBackfill" onchange="updateMetadataSettings()" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="st-card-col">
+            <div style="display:flex; align-items:center; justify-content:space-between; cursor:pointer;" onclick="toggleCollapse('advMetaBody')">
+              <div>
+                <div class="st-title">Advanced settings</div>
+                <div class="st-desc">Control how updates replace data and retry matches.</div>
+              </div>
+              <span style="color:#9ca3af; font-size:15px;">+</span>
+            </div>
+            <div class="st-collapse-body" id="advMetaBody">
+              SteamGridDB downloads 600x900 grids and 16:9 heroes into local cache with automatic fallback to Steam CDN for Steam AppIDs.
+            </div>
+          </div>
+
+          <div class="st-heading">PROVIDERS ORDER</div>
+          <div class="st-sub">The provider at the top has priority. Use the arrows to change the order.</div>
+          <div id="providersOrderList"></div>
+
+          <div class="st-card-col">
+            <div style="display:flex; align-items:center; justify-content:space-between; cursor:pointer;" onclick="toggleCollapse('igdbMetaBody')">
+              <div>
+                <div class="st-title">IGDB / SteamGridDB settings</div>
+                <div class="st-desc">Match games and choose what artwork updates.</div>
+              </div>
+              <span style="color:#9ca3af; font-size:15px;">+</span>
+            </div>
+            <div class="st-collapse-body" id="igdbMetaBody">
+              Prefer animated grids when available in SteamGridDB or filter them from the artwork picker modal.
+            </div>
+          </div>
+
+          <div class="st-heading">BLOCKED MATCHES</div>
+          <div class="st-card">
+            <div class="st-desc" style="margin:0;">No blocked matches</div>
+          </div>
+        </section>
+
+        <section class="settings-pane" id="st-pane-account">
+          <div class="st-heading">ACCOUNT INFORMATION</div>
+          <div class="st-sub">View your account details and manage your session.</div>
+
+          <div class="st-field-box">
+            <div class="st-field-label">NAME</div>
+            <div class="st-field-val" id="accInfoName">Guest</div>
+          </div>
+
+          <div class="st-field-box">
+            <div class="st-field-label">EMAIL</div>
+            <div class="st-field-val" id="accInfoEmail">—</div>
+          </div>
+
+          <div class="st-field-box">
+            <div class="st-field-label">JOINED</div>
+            <div class="st-field-val" id="accInfoJoined">—</div>
+          </div>
+
+          <button type="button" class="st-btn-danger" onclick="closeModal('settingsModal'); handleLogout();">⇥ Logout</button>
+        </section>
+
+        <section class="settings-pane" id="st-pane-about">
+          <div class="st-about-hero">
+            <div class="st-about-logo has-logo" id="aboutLogoBox">
+              <img class="about-vortex-img" src="assets/icons/vortex.png" alt="Vortex Logo"
+                data-fallbacks='["assets/icons/vortex.webp","assets/icons/vortex.jpg","assets/icons/vortex.jpeg","assets/icons/vortex.svg","assets/vortex.png","assets/vortex.webp","assets/vortex.jpg"]'
+                onerror="handleAboutVortexLogoError(this)" />
+            </div>
+            <div class="st-title" style="font-size:18px;">Vortex</div>
+            <div class="st-about-brand">BOTLIQ</div>
+          </div>
+
+          <div class="st-heading">VERSION</div>
+          <div class="st-sub">Application build and update channel.</div>
+
+          <div class="st-card">
+            <div>
+              <div class="st-title">v1.0.0-beta</div>
+              <div class="st-desc" id="updateStatusText">Canal automático: GitHub Releases (botliq/vortex-launcher)</div>
+            </div>
+            <div class="st-right">
+              <button type="button" class="st-btn-accent" id="btnInstallUpdateNow" style="display: none;" onclick="installDownloadedUpdate()">Reiniciar e instalar</button>
+              <button type="button" class="st-btn" id="btnCheckUpdates" onclick="checkForAppUpdates()">Check for Updates</button>
+            </div>
+          </div>
+
+          <div class="st-heading">VORTEX SUPPORT</div>
+          <div class="st-sub">Quick tools and launcher detection status.</div>
+
+          <div class="st-card-col">
+            <div class="st-social-row">
+              <span>Steam</span>
+              <span>Epic Games</span>
+              <span>Ubisoft Connect</span>
+              <span>Battle.net</span>
+              <span>Riot Games</span>
+              <span>EA App</span>
+            </div>
+            <div class="st-desc" style="margin:0;">Found a missing game? Use Scan &amp; Refresh or Re-check in Game Library.</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const VERIFICATION_EMAIL_CONFIG = {
+      endpoint: "",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      codeTtlMs: 10 * 60 * 1000
+    };
+
+    const LIBRARY_PLATFORMS = [
+      { key: "Steam", label: "Steam" },
+      { key: "Epic Games", label: "Epic Games Store" },
+      { key: "Ubisoft", label: "Ubisoft Connect" },
+      { key: "Battle.net", label: "Battle.net" },
+      { key: "Riot", label: "Riot Client" },
+      { key: "EA", label: "EA App" },
+      { key: "Custom", label: "Local / Custom" }
+    ];
+
+    const VORTEX_THEMES = [
+      {
+        id: "obsidian",
+        name: "Vortex Obsidian",
+        category: "standard",
+        tag: "Standard",
+        desc: "Oscuro profundo con acento naranja clásico de Vortex.",
+        colors: ["#090a0d", "#151821", "#f97316"]
+      },
+      {
+        id: "midnight",
+        name: "Glass Midnight",
+        category: "standard",
+        tag: "Standard",
+        desc: "Azul noche elegante con acento celeste frío.",
+        colors: ["#070b14", "#111b2e", "#38bdf8"]
+      },
+      {
+        id: "carbon",
+        name: "Carbon Slate",
+        category: "standard",
+        tag: "Standard",
+        desc: "Gris carbón sobrio y limpio para sesiones largas.",
+        colors: ["#0c0d0f", "#191c21", "#a1a1aa"]
+      },
+      {
+        id: "solar",
+        name: "Solar Amber",
+        category: "standard",
+        tag: "Standard",
+        desc: "Fondo cálido oscuro con destellos dorados y ámbar.",
+        colors: ["#0d0a06", "#1f180e", "#eab308"]
+      },
+      {
+        id: "fortnite",
+        name: "Fortnite",
+        category: "game",
+        tag: "Game",
+        desc: "Azul eléctrico vibrante con cian y violeta de batalla.",
+        colors: ["#070d1e", "#112047", "#06b6d4"]
+      },
+      {
+        id: "lol",
+        name: "League of Legends",
+        category: "game",
+        tag: "Game",
+        desc: "Profundidad hextech azul marino con oro rúnico.",
+        colors: ["#060d17", "#0f2038", "#c8aa6e"]
+      },
+      {
+        id: "valorant",
+        name: "VALORANT",
+        category: "game",
+        tag: "Game",
+        desc: "Base táctica grafito con rojo radiante y toque cian.",
+        colors: ["#0c0d10", "#1a1e27", "#ff4655"]
+      },
+      {
+        id: "cyberpunk",
+        name: "Cyberpunk 2077",
+        category: "game",
+        tag: "Game",
+        desc: "Noche neón con amarillo industrial y cian eléctrico.",
+        colors: ["#080712", "#171230", "#fcee0a"]
+      },
+      {
+        id: "dragonball",
+        name: "Dragon Ball",
+        category: "game",
+        tag: "Game",
+        desc: "Azul Capsule Corp con naranja Gi y destellos dorados.",
+        colors: ["#07101f", "#122444", "#fb923c"]
+      }
+    ];
+
+    const svgFallbacks = {
+      steam: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-9.95 9.05l5.36 2.22a2.83 2.83 0 0 1 1.6-.5l2.39-3.46v-.16a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.41 2.43a2.84 2.84 0 0 1-5.66-.16L2.4 14.35A10 10 0 1 0 12 2z"/></svg>',
+      riot: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 3L3 7.1l2.2 10.6 2.5-.6-1.4-7.4 6.2-2.7v9.3l2.6.6V6.8l3.8-1.6L12.5 3zm-1.1 13.7l.4 4.3 9.2-3.4.8-3.8-10.4 2.9z"/></svg>',
+      epic: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 2.5h13A1.5 1.5 0 0 1 20 4v9.6c0 4.6-3.3 7.9-7.6 9.3a1.2 1.2 0 0 1-.8 0C7.3 21.5 4 18.2 4 13.6V4a1.5 1.5 0 0 1 1.5-1.5zm3.3 4.4v10.2l3.2-1.4 3.2 1.4V6.9H8.8z"/></svg>',
+      ubisoft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5c0 2.2 1.8 3.8 4.2 3.8 2.6 0 4.3-1.8 4.3-4.3 0-2.1-1.5-3.5-3.4-3.5-1.4 0-2.4.8-2.4 1.9 0 .9.7 1.5 1.5 1.5"></path></svg>',
+      battle: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4.5 6.3v11.4L12 22l7.5-4.3V6.3L12 2zm0 3.1l4.8 2.8v8.2L12 18.9l-4.8-2.8V7.9L12 5.1zm0 3.2l-2.6 1.5v4.4L12 15.7l2.6-1.5V9.8L12 8.3z"/></svg>',
+      ea: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.8 7.5H4.2L2.8 9.8h4.2L5.6 12H2.2L.8 14.3h5.4l3.6-6.8zm13.4 0h-3.2l-4.2 6.8h2.9l1.1-1.9h3.2l.4 1.9h2.8L23.2 7.5z"/></svg>'
+    };
+
+    function handleVortexLogoError(imgEl) {
+      try {
+        const list = JSON.parse(imgEl.dataset.fallbacks || "[]");
+        const idx = Number(imgEl.dataset.fbIdx || "0");
+        if (idx < list.length) {
+          imgEl.dataset.fbIdx = String(idx + 1);
+          imgEl.src = list[idx];
+          return;
+        }
+      } catch {}
+      if (imgEl.parentElement) {
+        imgEl.parentElement.classList.remove("has-logo");
+        imgEl.parentElement.textContent = "V";
+      }
+    }
+
+    function handleAboutVortexLogoError(imgEl) {
+      try {
+        const list = JSON.parse(imgEl.dataset.fallbacks || "[]");
+        const idx = Number(imgEl.dataset.fbIdx || "0");
+        if (idx < list.length) {
+          imgEl.dataset.fbIdx = String(idx + 1);
+          imgEl.src = list[idx];
+          return;
+        }
+      } catch {}
+      if (imgEl.parentElement) {
+        imgEl.parentElement.classList.remove("has-logo");
+        imgEl.parentElement.textContent = "V";
+      }
+    }
+
+    function handleBrandLogoError(imgEl, key) {
+      try {
+        const list = JSON.parse(imgEl.dataset.fallbacks || "[]");
+        const idx = Number(imgEl.dataset.fbIdx || "0");
+        if (idx < list.length) {
+          imgEl.dataset.fbIdx = String(idx + 1);
+          imgEl.src = list[idx];
+          return;
+        }
+      } catch {}
+      if (imgEl.parentElement && svgFallbacks[key]) {
+        imgEl.parentElement.innerHTML = svgFallbacks[key];
+      }
+    }
+
+    function handleTopSteamLogoError(imgEl) {
+      try {
+        const list = JSON.parse(imgEl.dataset.fallbacks || "[]");
+        const idx = Number(imgEl.dataset.fbIdx || "0");
+        if (idx < list.length) {
+          imgEl.dataset.fbIdx = String(idx + 1);
+          imgEl.src = list[idx];
+          return;
+        }
+      } catch {}
+      const wrap = document.getElementById("topSteamLogo");
+      if (wrap) wrap.innerHTML = svgFallbacks.steam;
+    }
+
+    let games = [];
+    let settings = {
+      account: null,
+      theme: "obsidian",
+      sgdbApiKey: "",
+      customGames: [],
+      hiddenIds: [],
+      enabledPlatforms: {
+        Steam: true,
+        Riot: true,
+        "Epic Games": true,
+        Ubisoft: true,
+        "Battle.net": true,
+        EA: true,
+        Custom: true
+      },
+      general: {
+        autoScanOnStartup: true,
+        autoMetadataOnStartup: true,
+        showSourceBadges: true,
+        coverSize: 175
+      },
+      metadataSettings: {
+        autoBackfill: true,
+        providers: [
+          { id: "steamgriddb", name: "SteamGridDB", desc: "Enrich game metadata and high-res/animated artwork.", enabled: true },
+          { id: "local", name: "Local Metadata", desc: "Use game details available locally from your launchers and stores.", enabled: true }
+        ]
+      }
+    };
+
+    let pendingVerification = null;
+    let activeFilter = "ALL";
+    let selectedGameId = null;
+    let sortAsc = true;
+    let pickerData = { covers: [], heroes: [], tab: "cover", animMode: "all" };
+    let launchersStatusCache = null;
+
+    const fallbackGradients = [
+      "linear-gradient(135deg, #f97316 0%, #7c2d12 55%, #090a0f 100%)",
+      "linear-gradient(135deg, #0ea5e9 0%, #1e3a8a 60%, #090d16 100%)",
+      "linear-gradient(135deg, #ef4444 0%, #991b1b 55%, #111827 100%)",
+      "linear-gradient(135deg, #10b981 0%, #064e3b 60%, #090d16 100%)",
+      "linear-gradient(135deg, #eab308 0%, #713f12 60%, #111827 100%)"
+    ];
+
+    function setUpdateUiState(text, showInstallBtn = false) {
+      const statusEl = document.getElementById("updateStatusText");
+      const installBtn = document.getElementById("btnInstallUpdateNow");
+      if (statusEl && text) statusEl.textContent = text;
+      if (installBtn) installBtn.style.display = showInstallBtn ? "inline-flex" : "none";
+    }
+
+    async function checkForAppUpdates() {
+      const btn = document.getElementById("btnCheckUpdates");
+      if (!window.vortexAPI?.checkForUpdates) {
+        showToast("Actualizador no disponible en este entorno");
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Checking...";
+      }
+      setUpdateUiState("Buscando actualizaciones en GitHub Releases...");
+
+      try {
+        const res = await window.vortexAPI.checkForUpdates();
+        if (res?.ok) {
+          if (res.version) {
+            setUpdateUiState(`Versión detectada: v${res.version}`);
+          } else {
+            setUpdateUiState("Comprobación completada.");
+          }
+          showToast("Comprobación de actualizaciones iniciada");
+        } else {
+          const msg = res?.message || "No se pudo comprobar actualizaciones";
+          setUpdateUiState(msg);
+          showToast(msg);
+        }
+      } catch (err) {
+        const msg = err?.message || "Error al comprobar actualizaciones";
+        setUpdateUiState(msg);
+        showToast(msg);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Check for Updates";
+        }
+      }
+    }
+
+    async function installDownloadedUpdate() {
+      if (!window.vortexAPI?.installUpdateNow) return;
+      showToast("Reiniciando Vortex para instalar la actualización...");
+      await window.vortexAPI.installUpdateNow();
+    }
+
+    function bindAutoUpdaterEvents() {
+      if (!window.vortexAPI?.onUpdateStatus) return;
+      window.vortexAPI.onUpdateStatus((payload) => {
+        if (!payload || !payload.status) return;
+        if (payload.status === "available") {
+          const ver = payload.version ? `v${payload.version}` : "nueva versión";
+          setUpdateUiState(`Actualización disponible (${ver}). Descargando...`, false);
+          showToast(`Actualización ${ver} disponible, descargando...`);
+        } else if (payload.status === "downloading") {
+          const pct = typeof payload.percent === "number" ? `${payload.percent}%` : "";
+          setUpdateUiState(`Descargando actualización... ${pct}`, false);
+        } else if (payload.status === "downloaded") {
+          const ver = payload.version ? `v${payload.version}` : "nueva versión";
+          setUpdateUiState(`Actualización ${ver} lista para instalar.`, true);
+          showToast(`Actualización ${ver} descargada. Ábrela en Settings → About para instalar.`);
+        } else if (payload.status === "not-available") {
+          setUpdateUiState("Tienes la última versión instalada.", false);
+        } else if (payload.status === "error") {
+          setUpdateUiState(payload.message || "Error en auto-actualización", false);
+        }
+      });
+    }
+
+    function isPlatformEnabled(plat) {
+      if (plat === "ALL") return true;
+      return settings.enabledPlatforms?.[plat] !== false;
+    }
+
+    function normalizeSettings(raw) {
+      const s = raw || {};
+      const ep = s.enabledPlatforms || {};
+      const { launchPreferences, ...rest } = s;
+      const validThemeIds = new Set(VORTEX_THEMES.map(t => t.id));
+      const chosenTheme = validThemeIds.has(s.theme) ? s.theme : "obsidian";
+
+      return {
+        ...rest,
+        theme: chosenTheme,
+        sgdbApiKey: s.sgdbApiKey || "",
+        customGames: Array.isArray(s.customGames) ? s.customGames : [],
+        hiddenIds: Array.isArray(s.hiddenIds) ? s.hiddenIds : [],
+        enabledPlatforms: {
+          Steam: ep.Steam ?? true,
+          Riot: ep.Riot ?? true,
+          "Epic Games": ep["Epic Games"] ?? ep.Epic ?? true,
+          Ubisoft: ep.Ubisoft ?? true,
+          "Battle.net": ep["Battle.net"] ?? true,
+          EA: ep.EA ?? true,
+          Custom: ep.Custom ?? true
+        },
+        general: {
+          autoScanOnStartup: s.general?.autoScanOnStartup ?? true,
+          autoMetadataOnStartup: s.general?.autoMetadataOnStartup ?? true,
+          showSourceBadges: s.general?.showSourceBadges ?? true,
+          coverSize: Number(s.general?.coverSize ?? 175)
+        },
+        metadataSettings: {
+          autoBackfill: s.metadataSettings?.autoBackfill ?? true,
+          providers:
+            Array.isArray(s.metadataSettings?.providers) && s.metadataSettings.providers.length
+              ? s.metadataSettings.providers
+              : [
+                  { id: "steamgriddb", name: "SteamGridDB", desc: "Enrich game metadata and high-res/animated artwork.", enabled: true },
+                  { id: "local", name: "Local Metadata", desc: "Use game details available locally from your launchers and stores.", enabled: true }
+                ]
+        }
+      };
+    }
+
+    function applyThemeVisuals() {
+      const activeThemeId = settings.theme || "obsidian";
+      document.documentElement.setAttribute("data-theme", activeThemeId);
+      renderThemesPane();
+    }
+
+    function renderThemesPane() {
+      const stdGrid = document.getElementById("standardThemesGrid");
+      const gameGrid = document.getElementById("gameThemesGrid");
+      if (!stdGrid || !gameGrid) return;
+
+      const activeId = settings.theme || "obsidian";
+
+      function buildCard(theme) {
+        const isActive = theme.id === activeId;
+        const swatchesHtml = theme.colors
+          .map(c => `<span class="theme-swatch" style="background:${c};"></span>`)
+          .join("");
+
+        return `
+          <div class="theme-card ${isActive ? "active" : ""}" onclick="selectTheme('${theme.id}')">
+            <div class="theme-top-row">
+              <span class="theme-name">${theme.name}</span>
+              <span class="theme-tag">${isActive ? "Active" : theme.tag}</span>
+            </div>
+            <div class="theme-swatches">${swatchesHtml}</div>
+            <div class="theme-desc">${theme.desc}</div>
+          </div>
+        `;
+      }
+
+      stdGrid.innerHTML = VORTEX_THEMES.filter(t => t.category === "standard").map(buildCard).join("");
+      gameGrid.innerHTML = VORTEX_THEMES.filter(t => t.category === "game").map(buildCard).join("");
+    }
+
+    async function selectTheme(themeId) {
+      const found = VORTEX_THEMES.find(t => t.id === themeId);
+      if (!found) return;
+      settings.theme = found.id;
+      applyThemeVisuals();
+      await persistAllSettings();
+      showToast(`Tema aplicado: ${found.name}`);
+    }
+
+    function updateSteamTopbarVisibility() {
+      const steamBtn = document.getElementById("steamAccountBtn");
+      if (!steamBtn) return;
+      const showSteam = (activeFilter === "ALL" || activeFilter === "Steam") && isPlatformEnabled("Steam");
+      steamBtn.style.display = showSteam ? "inline-flex" : "none";
+    }
+
+    function applyPlatformVisibility() {
+      document.querySelectorAll(".sidebar .nav-item[data-platform]").forEach(el => {
+        const plat = el.dataset.platform;
+        el.classList.toggle("platform-disabled", !isPlatformEnabled(plat));
+      });
+
+      const selectEl = document.getElementById("platformSelect");
+      if (selectEl) {
+        Array.from(selectEl.options).forEach(opt => {
+          if (opt.value === "ALL") {
+            opt.hidden = false;
+          } else {
+            opt.hidden = !isPlatformEnabled(opt.value);
+          }
+        });
+      }
+
+      if (activeFilter !== "ALL" && !isPlatformEnabled(activeFilter)) {
+        activeFilter = "ALL";
+        if (selectEl) selectEl.value = "ALL";
+        document.querySelectorAll(".sidebar .nav-item").forEach(n => {
+          n.classList.toggle("active", n.dataset.filter === "ALL");
+        });
+      }
+
+      updateSteamTopbarVisibility();
+    }
+
+    function applyGeneralVisuals() {
+      applyThemeVisuals();
+
+      const g = settings.general;
+      document.documentElement.style.setProperty("--cover-min-size", `${g.coverSize}px`);
+      document.body.classList.toggle("hide-source-badges", g.showSourceBadges === false);
+
+      const autoScanEl = document.getElementById("optAutoScan");
+      const autoMetaEl = document.getElementById("optAutoMeta");
+      const showBadgesEl = document.getElementById("optShowBadges");
+      const coverSizeEl = document.getElementById("optCoverSize");
+      const coverLabelEl = document.getElementById("coverSizeLabel");
+
+      if (autoScanEl) autoScanEl.checked = g.autoScanOnStartup !== false;
+      if (autoMetaEl) autoMetaEl.checked = g.autoMetadataOnStartup !== false;
+      if (showBadgesEl) showBadgesEl.checked = g.showSourceBadges !== false;
+      if (coverSizeEl) coverSizeEl.value = String(g.coverSize);
+      if (coverLabelEl) coverLabelEl.textContent = `${g.coverSize}px`;
+
+      applyPlatformVisibility();
+    }
+
+    async function persistAllSettings() {
+      settings = normalizeSettings(settings);
+      applyGeneralVisuals();
+      if (window.vortexAPI?.saveSettings) {
+        try { await window.vortexAPI.saveSettings(settings); } catch {}
+      }
+    }
+
+    function switchSettingsTab(tabKey) {
+      const validTab = tabKey === "launch" ? "general" : tabKey;
+      document.querySelectorAll(".settings-nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.stTab === validTab);
+      });
+      document.querySelectorAll(".settings-pane").forEach(pane => {
+        pane.classList.remove("active");
+      });
+      const targetPane = document.getElementById(`st-pane-${validTab}`);
+      if (targetPane) targetPane.classList.add("active");
+
+      if (validTab === "themes") renderThemesPane();
+      if (validTab === "library") renderLibraryLaunchersPane();
+      if (validTab === "metadata") renderMetadataPane();
+      if (validTab === "account") renderAccountPane();
+    }
+
+    async function openSettingsModal(tabKey = "general") {
+      settings = normalizeSettings(settings);
+      applyGeneralVisuals();
+      document.getElementById("sgdbInput").value = settings.sgdbApiKey || "";
+      switchSettingsTab(tabKey);
+      openModal("settingsModal");
+
+      if (!launchersStatusCache && window.vortexAPI?.checkLaunchersStatus) {
+        try {
+          launchersStatusCache = await window.vortexAPI.checkLaunchersStatus();
+          if (document.getElementById("st-pane-library")?.classList.contains("active")) {
+            renderLibraryLaunchersPane();
+          }
+        } catch {}
+      }
+    }
+
+    async function updateGeneralSettings() {
+      settings.general = {
+        autoScanOnStartup: document.getElementById("optAutoScan")?.checked ?? true,
+        autoMetadataOnStartup: document.getElementById("optAutoMeta")?.checked ?? true,
+        showSourceBadges: document.getElementById("optShowBadges")?.checked ?? true,
+        coverSize: Number(document.getElementById("optCoverSize")?.value ?? 175)
+      };
+      await persistAllSettings();
+    }
+
+    async function refreshLaunchersStatus() {
+      if (window.vortexAPI?.checkLaunchersStatus) {
+        try { launchersStatusCache = await window.vortexAPI.checkLaunchersStatus(); } catch {}
+      }
+      renderLibraryLaunchersPane();
+      showToast("Estado de launchers actualizado");
+    }
+
+    function renderLibraryLaunchersPane() {
+      const container = document.getElementById("libraryLaunchersList");
+      if (!container) return;
+      const status = launchersStatusCache || {};
+
+      container.innerHTML = LIBRARY_PLATFORMS.map(item => {
+        const enabled = isPlatformEnabled(item.key);
+        const found = item.key === "Custom" ? true : Boolean(status[item.key]);
+        const statusText = item.key === "Custom"
+          ? (enabled ? "Visible in sidebar" : "Hidden from sidebar")
+          : (found ? "Base folder found" : "Not detected");
+
+        return `
+          <div class="st-card">
+            <div class="st-right">
+              <span class="st-title">${item.label}</span>
+              ${item.key !== "Custom"
+                ? `<span class="st-pill ${found ? "installed" : "notfound"}">${found ? "INSTALLED" : "NOT FOUND"}</span>`
+                : ""}
+            </div>
+            <div class="st-right">
+              <span class="st-desc" style="margin:0;">${statusText}</span>
+              <label class="switch" title="Mostrar u ocultar en la barra lateral">
+                <input type="checkbox" ${enabled ? "checked" : ""} onchange="togglePlatformEnabled('${item.key}', this.checked)" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function togglePlatformEnabled(plat, enabled) {
+      settings.enabledPlatforms[plat] = enabled;
+      await persistAllSettings();
+      renderGrid();
+      renderLibraryLaunchersPane();
+      showToast(enabled ? `${plat} activada en la barra lateral` : `${plat} ocultada de la barra lateral`);
+    }
+
+    function renderMetadataPane() {
+      const backfillEl = document.getElementById("optAutoBackfill");
+      if (backfillEl) backfillEl.checked = settings.metadataSettings?.autoBackfill !== false;
+
+      const listEl = document.getElementById("providersOrderList");
+      if (!listEl) return;
+
+      const providers = settings.metadataSettings.providers || [];
+      listEl.innerHTML = providers.map((prov, idx) => `
+        <div class="st-card">
+          <div>
+            <div class="st-title">${prov.name}</div>
+            <div class="st-desc">${prov.desc}</div>
+          </div>
+          <div class="st-right">
+            <button type="button" class="st-btn" ${idx === 0 ? "disabled" : ""} onclick="moveProvider(${idx}, -1)">⌃</button>
+            <button type="button" class="st-btn" ${idx === providers.length - 1 ? "disabled" : ""} onclick="moveProvider(${idx}, 1)">⌄</button>
+            <label class="switch">
+              <input type="checkbox" ${prov.enabled !== false ? "checked" : ""} onchange="toggleProvider(${idx}, this.checked)" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function updateMetadataSettings() {
+      settings.metadataSettings.autoBackfill = document.getElementById("optAutoBackfill")?.checked ?? true;
+      await persistAllSettings();
+    }
+
+    async function moveProvider(idx, delta) {
+      const arr = settings.metadataSettings.providers;
+      const target = idx + delta;
+      if (target < 0 || target >= arr.length) return;
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      await persistAllSettings();
+      renderMetadataPane();
+    }
+
+    async function toggleProvider(idx, enabled) {
+      settings.metadataSettings.providers[idx].enabled = enabled;
+      await persistAllSettings();
+    }
+
+    async function saveMetadataApiKey() {
+      settings.sgdbApiKey = document.getElementById("sgdbInput").value.trim();
+      await persistAllSettings();
+      showToast("API Key guardada");
+    }
+
+    async function refreshMetadataNow() {
+      settings.sgdbApiKey = document.getElementById("sgdbInput").value.trim();
+      await persistAllSettings();
+      showToast("Actualizando carátulas...");
+      await loadAllArtworks(true);
+    }
+
+    function toggleCollapse(id) {
+      document.getElementById(id)?.classList.toggle("open");
+    }
+
+    function renderAccountPane() {
+      const acc = settings.account;
+      document.getElementById("accInfoName").textContent = acc?.name || "Guest";
+      document.getElementById("accInfoEmail").textContent = acc?.email || "—";
+      document.getElementById("accInfoJoined").textContent = acc?.createdAt
+        ? new Date(acc.createdAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })
+        : "—";
+    }
+
+    function winCtrl(action) {
+      if (window.vortexAPI?.windowControl) {
+        try { window.vortexAPI.windowControl(action); } catch {}
+      }
+      if (action === "close") {
+        setTimeout(() => { try { window.close(); } catch {} }, 120);
+      }
+    }
+
+    async function refreshSteamAccountBadge() {
+      const labelEl = document.getElementById("steamActiveLabel");
+      if (!labelEl || !window.vortexAPI?.getSteamAccounts) return;
+      try {
+        const res = await window.vortexAPI.getSteamAccounts();
+        if (res?.ok && res.accounts?.length) {
+          const active = res.accounts.find(a => a.mostRecent) || res.accounts[0];
+          labelEl.textContent = `Steam · ${active.personaName}`;
+        } else {
+          labelEl.textContent = "Steam Account";
+        }
+      } catch {
+        labelEl.textContent = "Steam Account";
+      }
+    }
+
+    async function openSteamAccountsModal() {
+      const listEl = document.getElementById("steamAccountsList");
+      const subEl = document.getElementById("steamModalSubtitle");
+      listEl.innerHTML = `<p>Cargando cuentas de Steam...</p>`;
+      openModal("steamAccountsModal");
+
+      if (!window.vortexAPI?.getSteamAccounts) {
+        subEl.textContent = "API no disponible.";
+        return;
+      }
+
+      const res = await window.vortexAPI.getSteamAccounts();
+      if (!res?.ok) {
+        subEl.textContent = res?.error || "No se pudieron leer las cuentas de Steam.";
+        listEl.innerHTML = "";
+        return;
+      }
+
+      if (!res.accounts.length) {
+        subEl.textContent = "No hay cuentas guardadas en loginusers.vdf.";
+        listEl.innerHTML = "";
+        return;
+      }
+
+      subEl.textContent = "Elige una cuenta para marcarla como activa y reiniciar Steam.";
+      listEl.innerHTML = "";
+
+      res.accounts.forEach(acc => {
+        const row = document.createElement("div");
+        row.className = "steam-acc-item";
+
+        const info = document.createElement("div");
+        info.className = "steam-acc-info";
+
+        const nameDiv = document.createElement("div");
+        nameDiv.className = "steam-acc-name";
+        nameDiv.textContent = acc.personaName;
+
+        const subDiv = document.createElement("div");
+        subDiv.className = "steam-acc-sub";
+        subDiv.textContent = `Usuario: ${acc.accountName} · ID: ${acc.steamId64}`;
+
+        info.appendChild(nameDiv);
+        info.appendChild(subDiv);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        if (acc.mostRecent) {
+          btn.className = "btn-switch-acc active-acc";
+          btn.textContent = "Activa";
+        } else {
+          btn.className = "btn-switch-acc";
+          btn.textContent = "Cambiar";
+          btn.onclick = () => selectSteamAccount(acc);
+        }
+
+        row.appendChild(info);
+        row.appendChild(btn);
+        listEl.appendChild(row);
+      });
+    }
+
+    async function selectSteamAccount(acc) {
+      closeModal("steamAccountsModal");
+      showToast(`Cambiando Steam a ${acc.personaName}...`);
+      const res = await window.vortexAPI.switchSteamAccount(acc.accountName);
+      if (res?.ok) {
+        await refreshSteamAccountBadge();
+        showToast(`Steam reiniciado con ${acc.personaName}`);
+      } else {
+        showToast(res?.error || "Error al cambiar de cuenta en Steam");
+      }
+    }
+
+    function updateAccountStatusLabel() {
+      const el = document.getElementById("statusAccountName");
+      const logoutBtn = document.getElementById("btnLogout");
+      const hasSession = Boolean(settings.account && settings.account.verified);
+
+      if (el) {
+        el.textContent = hasSession ? settings.account.name : "Guest";
+      }
+      if (logoutBtn) {
+        logoutBtn.style.display = hasSession ? "inline-flex" : "none";
+      }
+    }
+
+    async function handleLogout() {
+      if (settings.account) {
+        settings.account.verified = false;
+      }
+      await persistAllSettings();
+      updateAccountStatusLabel();
+      toggleAuthMode("login");
+      document.getElementById("authModal").classList.add("open");
+      showToast("Sesión cerrada");
+    }
+
+    async function hashPassword(plain) {
+      const enc = new TextEncoder().encode(plain);
+      const buf = await crypto.subtle.digest("SHA-256", enc);
+      return Array.from(new Uint8Array(buf))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function generateVerificationCode() {
+      const arr = new Uint32Array(1);
+      crypto.getRandomValues(arr);
+      return String(arr[0] % 1000000).padStart(6, "0");
+    }
+
+    async function sendVerificationEmail({ name, email, code }) {
+      const subject = "Vortex · Verifica tu correo electrónico";
+      const text = `Hola ${name},\n\nTu código de verificación para activar tu cuenta en Vortex es: ${code}\n\nCaduca en 10 minutos. Si no has solicitado este código, ignora este mensaje.`;
+
+      if (VERIFICATION_EMAIL_CONFIG.endpoint) {
+        const resp = await fetch(VERIFICATION_EMAIL_CONFIG.endpoint, {
+          method: "POST",
+          headers: VERIFICATION_EMAIL_CONFIG.headers,
+          body: JSON.stringify({ to: email, name, code, subject, text })
+        });
+        if (!resp.ok) {
+          const errText = await resp.text().catch(() => "");
+          throw new Error(errText || `Error HTTP ${resp.status} al enviar el correo.`);
+        }
+        return { sent: true, demoCode: null };
+      }
+
+      if (window.vortexAPI && typeof window.vortexAPI.sendVerificationEmail === "function") {
+        try {
+          const bridgeRes = await window.vortexAPI.sendVerificationEmail({ to: email, name, code, subject, text });
+          if (bridgeRes && bridgeRes.ok) {
+            return { sent: true, demoCode: null };
+          }
+        } catch {}
+      }
+
+      return { sent: false, demoCode: code };
+    }
+
+    function toggleAuthMode(mode) {
+      document.getElementById("regError").textContent = "";
+      document.getElementById("verifyError").textContent = "";
+      document.getElementById("loginError").textContent = "";
+
+      document.getElementById("registerView").style.display = "none";
+      document.getElementById("verifyView").style.display = "none";
+      document.getElementById("loginView").style.display = "none";
+
+      if (mode === "login") {
+        document.getElementById("loginView").style.display = "flex";
+        if (settings.account?.email) {
+          document.getElementById("loginEmail").value = settings.account.email;
+        }
+      } else if (mode === "verify") {
+        document.getElementById("verifyView").style.display = "flex";
+        document.getElementById("verifyEmailDisplay").textContent = pendingVerification?.email || "";
+        const codeInput = document.getElementById("verifyCodeInput");
+        codeInput.value = "";
+        const devBox = document.getElementById("devCodeBox");
+        if (pendingVerification?.demoCode) {
+          devBox.innerHTML = `Modo prueba local (sin SMTP): código <strong>${pendingVerification.demoCode}</strong>`;
+          devBox.classList.add("show");
+          codeInput.value = pendingVerification.demoCode;
+        } else {
+          devBox.textContent = "";
+          devBox.classList.remove("show");
+        }
+      } else {
+        document.getElementById("registerView").style.display = "flex";
+      }
+    }
+
+    async function handleCreateAccount() {
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const password = document.getElementById("regPassword").value;
+      const confirm = document.getElementById("regConfirm").value;
+      const errEl = document.getElementById("regError");
+      const btn = document.getElementById("btnCreateAccount");
+
+      errEl.textContent = "";
+      if (!name) {
+        errEl.textContent = "Introduce tu nombre.";
+        return;
+      }
+      if (!email || !email.includes("@")) {
+        errEl.textContent = "Introduce un email válido.";
+        return;
+      }
+      if (password.length < 8) {
+        errEl.textContent = "La contraseña debe tener al menos 8 caracteres.";
+        return;
+      }
+      if (password !== confirm) {
+        errEl.textContent = "Las contraseñas no coinciden.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Sending verification email...";
+
+      try {
+        const passwordHash = await hashPassword(password);
+        const code = generateVerificationCode();
+        const emailResult = await sendVerificationEmail({ name, email, code });
+
+        pendingVerification = {
+          name,
+          email,
+          passwordHash,
+          code,
+          demoCode: emailResult.demoCode,
+          expiresAt: Date.now() + VERIFICATION_EMAIL_CONFIG.codeTtlMs
+        };
+
+        toggleAuthMode("verify");
+        showToast(emailResult.sent ? `Código enviado a ${email}` : `Código de prueba: ${emailResult.demoCode}`);
+      } catch (err) {
+        errEl.textContent = err?.message || "No se pudo enviar el correo de verificación.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send Verification & Create Account";
+      }
+    }
+
+    async function handleResendCode() {
+      if (!pendingVerification) {
+        toggleAuthMode("register");
+        return;
+      }
+      const errEl = document.getElementById("verifyError");
+      errEl.textContent = "";
+
+      try {
+        const code = generateVerificationCode();
+        const emailResult = await sendVerificationEmail({
+          name: pendingVerification.name,
+          email: pendingVerification.email,
+          code
+        });
+
+        pendingVerification.code = code;
+        pendingVerification.demoCode = emailResult.demoCode;
+        pendingVerification.expiresAt = Date.now() + VERIFICATION_EMAIL_CONFIG.codeTtlMs;
+
+        toggleAuthMode("verify");
+        showToast(emailResult.sent ? "Nuevo código enviado a tu correo" : `Nuevo código: ${emailResult.demoCode}`);
+      } catch (err) {
+        errEl.textContent = err?.message || "No se pudo reenviar el código.";
+      }
+    }
+
+    async function handleVerifyCode() {
+      const codeInput = document.getElementById("verifyCodeInput").value.trim();
+      const errEl = document.getElementById("verifyError");
+      errEl.textContent = "";
+
+      if (!pendingVerification) {
+        errEl.textContent = "No hay ninguna verificación pendiente.";
+        return;
+      }
+      if (Date.now() > pendingVerification.expiresAt) {
+        errEl.textContent = "El código ha caducado. Pulsa 'Resend code' para recibir uno nuevo.";
+        return;
+      }
+      if (!/^\d{6}$/.test(codeInput) || codeInput !== pendingVerification.code) {
+        errEl.textContent = "Código incorrecto. Revisa el correo e inténtalo de nuevo.";
+        return;
+      }
+
+      settings.account = {
+        name: pendingVerification.name,
+        email: pendingVerification.email,
+        passwordHash: pendingVerification.passwordHash,
+        verified: true,
+        verifiedAt: new Date().toISOString(),
+        createdAt: new Date().toISOString()
+      };
+      pendingVerification = null;
+
+      await persistAllSettings();
+      updateAccountStatusLabel();
+      document.getElementById("authModal").classList.remove("open");
+      showToast(`Correo verificado · Bienvenido, ${settings.account.name}`);
+      await refreshSteamAccountBadge();
+      await rescanSystem();
+    }
+
+    async function handleLoginAccount() {
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+      const errEl = document.getElementById("loginError");
+      errEl.textContent = "";
+
+      if (!settings.account) {
+        errEl.textContent = "No hay ninguna cuenta registrada en este equipo.";
+        return;
+      }
+
+      const inputHash = await hashPassword(password);
+      if (email !== settings.account.email || inputHash !== settings.account.passwordHash) {
+        errEl.textContent = "Email o contraseña incorrectos.";
+        return;
+      }
+
+      settings.account.verified = true;
+      await persistAllSettings();
+      updateAccountStatusLabel();
+      document.getElementById("authModal").classList.remove("open");
+      showToast(`Sesión iniciada · ${settings.account.name}`);
+      await refreshSteamAccountBadge();
+      await rescanSystem();
+    }
+
+    async function initApp() {
+      bindAutoUpdaterEvents();
+      applyGeneralVisuals();
+
+      if (!window.vortexAPI) {
+        document.getElementById("statusSummary").textContent = "Modo vista previa (sin bridge Electron)";
+        document.getElementById("detailTitle").textContent = "Sin conexión IPC";
+        renderGrid();
+        return;
+      }
+
+      try {
+        const loaded = await window.vortexAPI.loadSettings();
+        settings = normalizeSettings(loaded);
+        if (settings.hiddenIds && settings.hiddenIds.length > 0) {
+          settings.hiddenIds = [];
+          await window.vortexAPI.saveSettings(settings);
+        }
+        applyGeneralVisuals();
+        document.getElementById("sgdbInput").value = settings.sgdbApiKey || "";
+        updateAccountStatusLabel();
+      } catch (err) {
+        console.error("Error cargando ajustes:", err);
+      }
+
+      if (!settings.account || settings.account.verified === false) {
+        toggleAuthMode(settings.account ? "login" : "register");
+        document.getElementById("authModal").classList.add("open");
+        return;
+      }
+
+      await refreshSteamAccountBadge();
+      if (settings.general?.autoScanOnStartup !== false) {
+        await rescanSystem();
+      } else {
+        games = [...(settings.customGames || [])].map((g, idx) => ({
+          ...g,
+          gradient: fallbackGradients[idx % fallbackGradients.length],
+          coverUrl: null,
+          heroUrl: null,
+          animatedCover: false,
+          animatedHero: false
+        }));
+        renderGrid();
+      }
+    }
+
+    async function rescanSystem() {
+      if (!window.vortexAPI?.scanGames) {
+        document.getElementById("statusSummary").textContent = "Escáner no disponible";
+        return;
+      }
+
+      document.getElementById("statusSummary").textContent = "Escaneando discos...";
+      showToast("Escaneando juegos instalados...");
+
+      let detected = [];
+      try {
+        detected = await window.vortexAPI.scanGames();
+        if (!Array.isArray(detected)) detected = [];
+      } catch (err) {
+        console.error("Error en scanGames:", err);
+        showToast("Error al escanear juegos");
+      }
+
+      if (window.vortexAPI.checkLaunchersStatus) {
+        window.vortexAPI.checkLaunchersStatus().then((st) => {
+          if (st) launchersStatusCache = st;
+        }).catch(() => {});
+      }
+
+      games = [...(settings.customGames || []), ...detected]
+        .filter(g => g.platform !== "GOG")
+        .map((g, idx) => ({
+          ...g,
+          gradient: fallbackGradients[idx % fallbackGradients.length],
+          coverUrl: null,
+          heroUrl: null,
+          animatedCover: false,
+          animatedHero: false
+        }));
+
+      if (games.length > 0) {
+        const currentExists = games.some(g => g.id === selectedGameId);
+        selectGame(currentExists ? selectedGameId : games[0].id);
+      } else {
+        document.getElementById("detailTitle").textContent = "Sin juegos";
+        renderGrid();
+      }
+
+      showToast(`${games.length} juegos detectados`);
+      if (settings.general?.autoMetadataOnStartup !== false) {
+        loadAllArtworks(false);
+      }
+    }
+
+    function patchGameCardArtwork(game) {
+      const card = document.querySelector(`.game-card[data-game-id="${game.id}"]`);
+      if (!card) return;
+      const art = card.querySelector(".cover-art");
+      if (!art) return;
+
+      const hasImg = Boolean(game.coverUrl);
+      art.classList.toggle("has-image", hasImg);
+
+      let img = art.querySelector("img.cover-media");
+      if (hasImg) {
+        if (!img) {
+          img = document.createElement("img");
+          img.className = "cover-media";
+          img.alt = game.title;
+          art.prepend(img);
+        }
+        if (img.getAttribute("src") !== game.coverUrl) {
+          img.src = game.coverUrl;
+        }
+      } else if (img) {
+        img.remove();
+      }
+
+      let animBadge = art.querySelector(".badge-anim");
+      if (game.animatedCover) {
+        if (!animBadge) {
+          animBadge = document.createElement("span");
+          animBadge.className = "badge-anim";
+          animBadge.textContent = "ANIM";
+          art.appendChild(animBadge);
+        }
+      } else if (animBadge) {
+        animBadge.remove();
+      }
+    }
+
+    async function loadAllArtworks(forceRefresh = false) {
+      if (!window.vortexAPI?.fetchArtwork || !games.length) return;
+      if (!forceRefresh && settings.metadataSettings?.autoBackfill === false) return;
+
+      const batchSize = 4;
+      for (let i = 0; i < games.length; i += batchSize) {
+        const batch = games.slice(i, i + batchSize);
+        await Promise.all(batch.map(async (game) => {
+          try {
+            const art = await window.vortexAPI.fetchArtwork({
+              title: game.title,
+              steamAppId: game.steamAppId || game.id,
+              apiKey: settings.sgdbApiKey,
+              forceRefresh
+            });
+            if (art && art.cover) {
+              game.coverUrl = art.cover;
+              game.heroUrl = art.hero || art.cover;
+              game.animatedCover = Boolean(art.animatedCover);
+              game.animatedHero = Boolean(art.animatedHero);
+              patchGameCardArtwork(game);
+              if (game.id === selectedGameId) selectGame(game.id, { skipGridRender: true });
+            }
+          } catch {}
+        }));
+      }
+    }
+
+    async function openArtworkPicker() {
+      const game = games.find(g => g.id === selectedGameId) || games[0];
+      if (!game) {
+        showToast("Selecciona un juego primero");
+        return;
+      }
+      selectedGameId = game.id;
+
+      pickerData = { covers: [], heroes: [], tab: "cover", animMode: "all" };
+      document.getElementById("pickerTitle").textContent = `Opciones de carátula — ${game.title}`;
+      document.getElementById("pickerSubtitle").textContent = "Buscando portadas estáticas y animadas en SteamGridDB...";
+      document.getElementById("pickerGrid").className = "picker-grid";
+      document.getElementById("pickerGrid").innerHTML = `<p style="grid-column:1/-1;">Cargando...</p>`;
+      document.getElementById("tabCovers").classList.add("active");
+      document.getElementById("tabHeroes").classList.remove("active");
+      syncAnimButtons();
+      openModal("artworkModal");
+
+      if (!window.vortexAPI || typeof window.vortexAPI.listArtworkOptions !== "function") {
+        document.getElementById("pickerSubtitle").textContent = "Falta actualizar preload.js o main.js.";
+        return;
+      }
+
+      const res = await window.vortexAPI.listArtworkOptions({
+        title: game.title,
+        steamAppId: game.steamAppId || game.id,
+        apiKey: settings.sgdbApiKey
+      });
+
+      if (!res || !res.ok) {
+        document.getElementById("pickerSubtitle").textContent = res?.error || "No se encontraron opciones.";
+        document.getElementById("pickerGrid").innerHTML = "";
+        return;
+      }
+
+      pickerData.covers = res.covers || [];
+      pickerData.heroes = res.heroes || [];
+      document.getElementById("pickerSubtitle").textContent =
+        `Juego: ${res.sgdbGameName} · Haz clic sobre una imagen para guardarla`;
+      renderPickerOptions();
+    }
+
+    function switchPickerTab(tab) {
+      pickerData.tab = tab;
+      document.getElementById("tabCovers").classList.toggle("active", tab === "cover");
+      document.getElementById("tabHeroes").classList.toggle("active", tab === "hero");
+      renderPickerOptions();
+    }
+
+    function setAnimMode(mode) {
+      pickerData.animMode = mode;
+      syncAnimButtons();
+      renderPickerOptions();
+    }
+
+    function syncAnimButtons() {
+      document.getElementById("modeAll").classList.toggle("active", pickerData.animMode === "all");
+      document.getElementById("modeAnim").classList.toggle("active", pickerData.animMode === "animated");
+      document.getElementById("modeStatic").classList.toggle("active", pickerData.animMode === "static");
+    }
+
+    function renderPickerOptions() {
+      const grid = document.getElementById("pickerGrid");
+      const isHero = pickerData.tab === "hero";
+      const sourceList = isHero ? pickerData.heroes : pickerData.covers;
+
+      const list = sourceList.filter(opt => {
+        if (pickerData.animMode === "animated") return Boolean(opt.animated);
+        if (pickerData.animMode === "static") return !opt.animated;
+        return true;
+      });
+
+      grid.className = isHero ? "picker-grid heroes-grid" : "picker-grid";
+
+      if (!list.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1;">No hay opciones en este filtro.</p>`;
+        return;
+      }
+
+      grid.innerHTML = "";
+      list.forEach(opt => {
+        const card = document.createElement("div");
+        card.className = `picker-option ${isHero ? "hero-opt" : "cover-opt"}`;
+        card.title = opt.animated ? "Portada animada — clic para usar" : "Portada estática — clic para usar";
+
+        const img = document.createElement("img");
+        img.src = opt.url || opt.thumb;
+        img.alt = opt.animated ? "Animada" : "Estática";
+
+        const tag = document.createElement("span");
+        tag.className = `picker-tag ${opt.animated ? "anim" : ""}`;
+        tag.textContent = opt.animated ? "ANIM" : "STATIC";
+
+        card.appendChild(img);
+        card.appendChild(tag);
+        card.addEventListener("click", () => chooseArtworkOption(opt.url, pickerData.tab));
+        grid.appendChild(card);
+      });
+    }
+
+    async function chooseArtworkOption(url, kind) {
+      const game = games.find(g => g.id === selectedGameId);
+      if (!game || !window.vortexAPI || typeof window.vortexAPI.applyArtworkChoice !== "function") return;
+
+      closeModal("artworkModal");
+      showToast("Guardando carátula en caché...");
+
+      const res = await window.vortexAPI.applyArtworkChoice({
+        title: game.title,
+        kind,
+        url
+      });
+
+      if (res && res.ok && res.cover) {
+        const bust = Date.now();
+        game.coverUrl = `${res.cover}?t=${bust}`;
+        game.heroUrl = `${res.hero || res.cover}?t=${bust}`;
+        game.animatedCover = Boolean(res.animatedCover);
+        game.animatedHero = Boolean(res.animatedHero);
+        patchGameCardArtwork(game);
+        selectGame(game.id, { skipGridRender: true });
+        showToast(`Carátula aplicada a ${game.title}`);
+      } else {
+        showToast(res?.error || "No se pudo guardar la imagen");
+      }
+    }
+
+    function setFilter(filter, el) {
+      if (!isPlatformEnabled(filter)) filter = "ALL";
+      activeFilter = filter;
+      document.querySelectorAll(".sidebar .nav-item").forEach(n => n.classList.remove("active"));
+      if (el && !el.classList.contains("platform-disabled")) {
+        el.classList.add("active");
+      } else {
+        document.querySelector(`.sidebar .nav-item[data-filter="${activeFilter}"]`)?.classList.add("active");
+      }
+      document.getElementById("platformSelect").value = activeFilter;
+      updateSteamTopbarVisibility();
+      renderGrid();
+    }
+
+    function syncSidebarFromSelect() {
+      const val = document.getElementById("platformSelect").value;
+      activeFilter = isPlatformEnabled(val) ? val : "ALL";
+      document.querySelectorAll(".sidebar .nav-item").forEach(n => {
+        n.classList.toggle("active", n.dataset.filter === activeFilter);
+      });
+      updateSteamTopbarVisibility();
+      renderGrid();
+    }
+
+    function toggleSort() {
+      sortAsc = !sortAsc;
+      games.sort((a, b) => sortAsc ? a.title.localeCompare(b.title) : b.title.localeCompare(a.title));
+      renderGrid();
+    }
+
+    function updatePlatformCounters() {
+      const visibleTotal = games.filter(g => isPlatformEnabled(g.platform)).length;
+      document.getElementById("count-all").textContent = visibleTotal;
+      ["Steam", "Riot", "Epic Games", "Ubisoft", "Battle.net", "EA", "Custom"].forEach(plat => {
+        const el = document.getElementById(`count-${plat}`);
+        if (el) el.textContent = games.filter(g => g.platform === plat).length;
+      });
+    }
+
+    function renderGrid() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const grid = document.getElementById("gamesGrid");
+
+      const filtered = games.filter(g => {
+        if (!isPlatformEnabled(g.platform)) return false;
+        const matchText = g.title.toLowerCase().includes(query);
+        if (!matchText) return false;
+        if (activeFilter === "ALL") return true;
+        return g.platform === activeFilter;
+      });
+
+      const visiblePoolCount = games.filter(g => isPlatformEnabled(g.platform)).length;
+
+      grid.innerHTML = filtered.map(game => {
+        const hasImg = Boolean(game.coverUrl);
+        const mediaHtml = hasImg
+          ? `<img class="cover-media" src="${game.coverUrl}" alt="${game.title}" />`
+          : "";
+        const animBadge = game.animatedCover
+          ? `<span class="badge-anim">ANIM</span>`
+          : "";
+
+        return `
+          <div class="game-card ${game.id === selectedGameId ? 'selected' : ''}" data-game-id="${game.id}" onclick="selectGame('${game.id}')">
+            <div class="cover-wrapper">
+              <div class="cover-art ${hasImg ? 'has-image' : ''}" style="background: ${game.gradient};">
+                ${mediaHtml}
+                ${animBadge}
+                <span class="badge-top-right">✓</span>
+                <span class="badge-bottom-left">${game.platform}</span>
+                <div class="cover-logo-text">${game.title}</div>
+              </div>
+            </div>
+            <div class="game-title" title="${game.title}">${game.title}</div>
+          </div>
+        `;
+      }).join("");
+
+      updatePlatformCounters();
+      document.getElementById("statusSummary").textContent = `Showing ${filtered.length} of ${visiblePoolCount} installed games`;
+    }
+
+    function selectGame(id, opts = {}) {
+      const prevId = selectedGameId;
+      selectedGameId = id;
+      const game = games.find(g => g.id === id);
+      if (!game) return;
+
+      const heroEl = document.getElementById("heroBanner");
+      heroEl.style.background = game.gradient;
+      heroEl.querySelectorAll("img.hero-media").forEach(n => n.remove());
+
+      if (game.heroUrl) {
+        const heroImg = document.createElement("img");
+        heroImg.className = "hero-media";
+        heroImg.src = game.heroUrl;
+        heroImg.alt = game.title;
+        heroEl.prepend(heroImg);
+      }
+
+      document.getElementById("detailTitle").textContent = game.title;
+      document.getElementById("detailSource").textContent = game.platform || "—";
+      document.getElementById("detailDev").textContent = game.developer || "—";
+      document.getElementById("detailPub").textContent = game.publisher || "—";
+      document.getElementById("detailGenre").textContent = game.genre || "—";
+      document.getElementById("detailUri").textContent = game.uri || "—";
+      document.getElementById("detailDesc").textContent = game.description || "—";
+
+      if (opts.skipGridRender) {
+        if (prevId && prevId !== id) {
+          document.querySelector(`.game-card[data-game-id="${prevId}"]`)?.classList.remove("selected");
+        }
+        document.querySelector(`.game-card[data-game-id="${id}"]`)?.classList.add("selected");
+      } else {
+        renderGrid();
+      }
+    }
+
+    async function copyLaunchUri() {
+      const text = document.getElementById("detailUri")?.textContent || "";
+      if (!text || text === "—") return;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Comando copiado al portapapeles");
+      } catch {
+        showToast("No se pudo copiar el comando");
+      }
+    }
+
+    async function launchCurrentGame() {
+      const game = games.find(g => g.id === selectedGameId);
+      if (!game || !window.vortexAPI) return;
+      const isRiot = game.platform === "Riot";
+      showToast(
+        isRiot
+          ? `Iniciando ${game.title} (Riot se minimizará si ya tiene sesión iniciada)...`
+          : `Iniciando ${game.title} y minimizando launcher a segundo plano...`
+      );
+      const res = await window.vortexAPI.launchGame(game, {
+        minimizeLauncher: true,
+        hideToTrayWhenSupported: true,
+        riotOnlyIfLoggedIn: isRiot
+      });
+      if (!res?.ok) showToast(`Error al lanzar: ${res?.error || ""}`);
+    }
+
+    async function openCurrentFolder() {
+      const game = games.find(g => g.id === selectedGameId);
+      if (!game || !window.vortexAPI) return;
+      const opened = await window.vortexAPI.openFolder(game.installDir);
+      if (!opened) showToast("Ruta local no disponible para este protocolo URI");
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("open");
+    }
+
+    async function addCustomGame() {
+      const title = document.getElementById("newTitle").value.trim();
+      const platform = document.getElementById("newPlatform").value;
+      const uri = document.getElementById("newUri").value.trim();
+      if (!title || !uri) return;
+
+      const newGame = {
+        id: `custom-${Date.now()}`,
+        title,
+        platform,
+        installed: true,
+        developer: "Custom Entry",
+        publisher: platform,
+        genre: "Direct Launch",
+        uri,
+        installDir: /^[a-zA-Z]:\\/.test(uri) ? uri : "",
+        description: "Acceso directo configurado manualmente en Vortex."
+      };
+
+      settings.customGames = [newGame, ...(settings.customGames || [])];
+      await persistAllSettings();
+
+      document.getElementById("newTitle").value = "";
+      document.getElementById("newUri").value = "";
+      closeModal("addModal");
+      await rescanSystem();
+      selectGame(newGame.id);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

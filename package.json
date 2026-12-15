@@ -1,0 +1,64 @@
+{
+  "name": "vortex",
+  "version": "1.0.1",
+  "description": "Vortex Launcher by BOTLIQ",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "build": "electron-builder --win",
+    "release": "electron-builder --win --publish always"
+  },
+  "build": {
+    "appId": "com.botliq.vortex",
+    "productName": "Vortex",
+    "compression": "maximum",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!**/*.md",
+      "!**/.git/**",
+      "!**/dist/**",
+      "!**/build/**",
+      "!**/*.log",
+      "!**/temp/**",
+      "!**/cache/**"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "publish": [
+        {
+          "provider": "github",
+          "owner": "botliq",
+          "repo": "vortex-launcher"
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "Vortex.${ext}",
+      "oneClick": true,
+      "allowToChangeInstallationDirectory": false,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Vortex"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  }
+}
